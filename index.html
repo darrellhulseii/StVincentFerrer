@@ -56,6 +56,7 @@
         @keyframes radarScan { to { transform: rotate(360deg); } }
         #fps-counter { position: fixed; top: 5px; right: 155px; background: rgba(0,0,0,0.7); color: #00ff00; padding: 3px 6px; border-radius: 3px; font-family: monospace; font-size: 11px; z-index: 100; }
         @media (max-width: 768px), (pointer: coarse) { #mobile-joystick { display: block; } #controls { display: none; } #fps-counter { display: none; } }
+        #dialogue-text { white-space: pre-line; max-height: 42vh; overflow-y: auto; }
     </style>
 </head>
 <body>
@@ -208,22 +209,24 @@
                 intro: "Thousands followed him from town to town, with penitents and priests to hear confessions. He preached in the open air, often for hours."},
             TONGUES: {readings: [READ.PENITENTS, READ.LETTER], name: "Gift of Tongues", year: 1403, location: "Savoy and Switzerland", playAs: "Saint Vincent Ferrer", objective: "Preach in multiple languages miraculously",
                 intro: "In 1403 and 1404 he preached through Switzerland, Savoy and Lyons. People of many languages said they understood him. From Geneva he wrote of his work:", quote: Q.HARVEST},
-            CHILD_REVIVAL: {readings: [READ.MIRACLES, READ.GIFT], name: "Raising Dead Children", year: 1405, location: "Spain", playAs: "Saint Vincent Ferrer", objective: "Raise 4 dead children from their biers",
+            CHILD_REVIVAL: {readings: [READ.MIRACLES, READ.GIFT], name: "Raising Dead Children", year: 1411, location: "Castile", playAs: "Saint Vincent Ferrer", objective: "Raise 4 dead children from their biers",
                 intro: "Many healings and raisings of the dead were credited to Vincent. Butler records that he raised the dead at Salamanca, and popular tradition tells of children brought to him on their biers."},
-            WINGS: {readings: [READ.GIFT], name: "Wings in the Middle of a Sermon", year: 1405, location: "Barcelona", playAs: "Saint Vincent Ferrer", objective: "Preach, take wing to the one who prays, heal her and return",
+            WINGS: {readings: [READ.GIFT], name: "Wings in the Middle of a Sermon", year: 1409, location: "Barcelona", playAs: "Saint Vincent Ferrer", objective: "Preach, take wing to the one who prays, heal her and return",
                 intro: "Vincent is painted with wings as the angel of the Apocalypse. Popular tradition tells that while he was preaching, the crowd saw him take wings and fly off to someone praying for help, and then return and carry on with his sermon. This chapter follows that legend."},
-            SEVERED_HEAD: {name: "The Speaking Head", year: 1407, location: "Barcelona", playAs: "Saint Vincent Ferrer", objective: "Make the severed head speak truth",
-                intro: "Another popular legend from the many stories told of the saint's miracles."},
+            WATER: {readings: [READ.GIFT], name: "The Water of Saint Vincent", year: 1410, location: "Valencia (legend)", playAs: "Saint Vincent Ferrer", objective: "Counsel the quarrelling wife, then see peace come to her home",
+                intro: "A well-loved popular story tells of a woman who came to Vincent because she and her husband quarrelled every day. He gave her a jar of water from the convent well and told her to hold a mouthful, without swallowing it, whenever her husband came home angry. With her lips sealed, the quarrels stopped. In Valencia people still speak of 'the water of Saint Vincent' when they mean holding your tongue."},
             MOSQUE: {name: "Mission to Granada", year: 1408, location: "Granada, Spain", playAs: "Saint Vincent Ferrer", objective: "Preach in Arabic",
                 intro: "In 1408 the Moorish king of Granada invited Vincent to preach. Many listened until the nobles forced him to leave."},
-            MULTIPLICATION: {readings: [READ.LOAVES], name: "Multiplying the Loaves", year: 1410, location: "Diocese of Vich, Catalonia", playAs: "Saint Vincent Ferrer", objective: "Feed 5 hungry villages",
-                intro: "Butler records that in a borough of the diocese of Vich he renewed the miracle of the multiplication of loaves."},
+            MULTIPLICATION: {readings: [READ.LOAVES, READ.SOLER], name: "Multiplying the Loaves", year: 1409, location: "Diocese of Vich, Catalonia", playAs: "Saint Vincent Ferrer", objective: "Feed 5 hungry villages and heal the crippled boy John Soler",
+                intro: "Butler records that in a borough of the diocese of Vich he renewed the miracle of the multiplication of loaves. While preaching in Catalonia he also healed John Soler, a crippled boy the physicians judged incurable, who later became Bishop of Barcelona."},
             SYNAGOGUE: {name: "Preaching in Toledo", year: 1411, location: "Toledo, Spain", playAs: "Saint Vincent Ferrer", objective: "Preach in Hebrew to the scholars",
                 intro: "In Castile in 1411 and 1412 many Jews were baptized after his sermons, and the Toledo synagogue became a church. This happened amid harsh new laws against Jews, and historians still debate how freely many converted."},
             RESURRECTION: {readings: [READ.RAISED], name: "The Dead Man of Salamanca", year: 1412, location: "Salamanca", playAs: "Saint Vincent Ferrer", objective: "Meet the bier and command the dead to arise",
                 intro: "At Salamanca in 1412, Butler records, Vincent met a murdered man carried on a bier and commanded him to arise before a great multitude. Popular tradition adds that the man testified that Vincent was the angel of the Judgment."},
-            LAME_WALK: {readings: [READ.SOLER, READ.BEDRID, READ.DUMB], name: "The Lame Walk", year: 1415, location: "Valencia", playAs: "Saint Vincent Ferrer", objective: "Heal the lame, the bedridden and the mute",
-                intro: "Butler names some of the healings: John Soler, a crippled boy the physicians judged incurable; a man bed-ridden eighteen years; and a mute woman of Valencia."},
+            CASPE: {name: "The Compromise of Caspe", year: 1412, location: "Caspe, Aragon", playAs: "Saint Vincent Ferrer", objective: "Deliberate with the nine judges, cast your vote, and proclaim the verdict",
+                intro: "King Martin of Aragon died in 1410 with no heir. Nine judges, three from each of Aragon, Catalonia and Valencia, met at Caspe to choose the next king. Vincent and his brother Boniface Ferrer, prior of the Carthusians, were among them. Vincent voted first, for Ferdinand of Antequera, and on 28 June 1412 he announced the verdict from a platform outside the church, then preached to the crowd."},
+            LAME_WALK: {readings: [READ.BEDRID, READ.DUMB], name: "The Lame Walk", year: 1413, location: "Kingdom of Valencia", playAs: "Saint Vincent Ferrer", objective: "Heal the bedridden man, the mute woman and the lame",
+                intro: "Butler names some of these healings: a man bed-ridden eighteen years, and a mute woman of Valencia. In each town the sick were carried out to meet him."},
             CONSTANCE: {name: "Withdrawal at Perpignan", year: 1416, location: "Perpignan", playAs: "Saint Vincent Ferrer", objective: "Enter the hall and seek unity",
                 intro: "Benedict XIII refused to resign. On 6 January 1416 at Perpignan, Vincent announced that King Ferdinand had withdrawn his kingdoms from Benedict's obedience, a blow that helped end the schism."},
             MARTIN: {name: "Unity Restored", year: 1417, location: "Normandy, France", playAs: "Saint Vincent Ferrer", objective: "Enter the church: hear the news of unity",
@@ -241,6 +244,14 @@
             CANONIZATION: {name: "Declaration of Sainthood", year: 1455, location: "Santa Maria sopra Minerva, Rome", playAs: "Brother Thomas (Pupil)", objective: "Enter the church for the declaration",
                 intro: "On 3 June 1455 Pope Callixtus III, a Valencian like Vincent, declared him a saint. His feast is kept on 5 April."}
         };
+        // Keep the chapters in the order of his life
+        (() => {
+            const order = ['WOMB_BARKING', 'WOMB_HEALING', 'BIRTH', 'CHILDHOOD', 'EDUCATION', 'DOMINICAN', 'PROFESSOR', 'MASON', 'PEDRO_LUNA', 'PLAGUE', 'VISION', 'FIRST_MISSION', 'ALLEGIANCE', 'BISHOPS', 'PREACHING', 'TONGUES', 'MOSQUE', 'WINGS', 'MULTIPLICATION', 'WATER', 'SYNAGOGUE', 'CHILD_REVIVAL', 'RESURRECTION', 'CASPE', 'LAME_WALK', 'CONSTANCE', 'MARTIN', 'FRANCE_TOUR', 'FINAL', 'DEATH', 'FUNERAL', 'INVESTIGATION', 'CANONIZATION'];
+            const copy = Object.assign({}, CHAPTERS);
+            Object.keys(CHAPTERS).forEach(k => delete CHAPTERS[k]);
+            order.forEach(k => { if(copy[k]) CHAPTERS[k] = copy[k]; });
+            Object.keys(copy).forEach(k => { if(!CHAPTERS[k]) CHAPTERS[k] = copy[k]; });
+        })();
         const CHAPTER_LOADERS = {};
 
         // Game state
@@ -464,6 +475,7 @@
                 groundActive = false;
                 extraTasks = 0;
                 CHAPTER_LOADERS[key]();
+                stageScenes();
                 decorateGround();
                 applySky(key);
                 bakeStatic();
@@ -616,6 +628,8 @@
             $('dialogue-src').style.display = dlg.src ? 'block' : 'none';
             $('dialogue-continue').textContent = dialogueQueue.length > 1 ? 'Continue →' : 'Close ✓';
             $('dialogue-box').style.display = 'block';
+            // A line can carry the moment it describes: the miracle happens as the words are spoken
+            if(dlg.act && !dlg._acted) { dlg._acted = true; try { dlg.act(); } catch(err) { console.warn(err); } }
         }
 
         function advanceDialogue() {
@@ -642,7 +656,9 @@
             if(gameState !== 'playing') return;
             if(dialogueQueue.length > 0) { advanceDialogue(); return; }
             const nearest = findNearestInteractable();
-            if(nearest) executeInteraction(nearest);
+            if(nearest) { executeInteraction(nearest); return; }
+            const friend = nearestTalker();
+            if(friend) talkTo(friend);
         }
 
         function executeInteraction(obj) {
@@ -1797,6 +1813,12 @@
             // Idle gesture: the left hand rises to the chest, then settles
             const g = o.gesture || 0;
             if(g > 0) { L.leftArm.rotation.x -= g * 0.55; L.leftArm.userData.joint.rotation.x -= g * 1.2; L.leftArm.rotation.z += g * 0.12; }
+            // Prayer: head bowed, both hands brought together before the chest
+            const pr = o.pray || 0;
+            if(pr > 0) {
+                L.head.rotation.x += pr * 0.38;
+                for(const [arm, s] of [[L.leftArm, 1], [L.rightArm, -1]]) { arm.rotation.x -= pr * 0.75; arm.rotation.z += s * pr * 0.32; arm.userData.joint.rotation.x -= pr * 1.35; }
+            }
             // Talking: the right hand opens outward and moves with the words
             const k = o.talk || 0;
             if(k > 0) {
@@ -2343,6 +2365,23 @@
                 const n = createNPC(x, 0, z, folk[made % folk.length]);
                 if(n) made++;
             }
+            // Friendly townsfolk who share Scripture when you talk to them
+            {
+                const ci = Object.keys(CHAPTERS).indexOf(ch);
+                const names = ['Pilgrim', 'Kind Woman', 'Old Shepherd', 'Weaver', 'Fisherman', 'Baker', 'Young Mother', 'Farmer', 'Widow', 'Stonemason', 'Water Carrier', 'Shoemaker'];
+                const female = /Woman|Mother|Widow|Weaver|Water/;
+                for(let k = 0, made = 0; k < 200 && made < 4; k++) {
+                    const a = rnd() * Math.PI * 2, r = 6 + rnd() * 24, x = Math.cos(a) * r, z = Math.sin(a) * r - 4;
+                    if(!free(x, z, 1.2)) continue;
+                    const vi = (ci * 4 + made) % FRIEND_VERSES.length, name = names[(ci * 3 + made * 5) % names.length];
+                    const n = createNPC(x, 0, z, folk[(made + ci) % folk.length], false, null, {sex: female.test(name) ? 'f' : 'm', speaker: name});
+                    if(!n) continue;
+                    n.userData.talk = {name, text: FRIEND_VERSES[vi]};
+                    const icon = textSprite('💬', '#ffffff', 'rgba(26,20,40,0.7)'); icon.scale.set(0.42, 0.42, 1); icon.position.set(0, 2.5, 0); icon.userData.anim = true;
+                    icon.material.depthTest = true; n.add(icon); n.userData.talkIcon = icon;
+                    made++;
+                }
+            }
             // Rocks (instanced); bigger ones block movement
             const rockGeo = new THREE.DodecahedronGeometry(0.5, 1);
             const rp = rockGeo.attributes.position; for(let k = 0; k < rp.count; k++) { const f = 0.85 + rnd() * 0.3; rp.setXYZ(k, rp.getX(k) * f, rp.getY(k) * f, rp.getZ(k) * f); } rockGeo.computeVertexNormals();
@@ -2441,11 +2480,13 @@
             }
         }
 
-        function createNPC(x, y, z, color = 0x4a4a4a, isIndoor = false, buildingId = null) {
+        function createNPC(x, y, z, color = 0x4a4a4a, isIndoor = false, buildingId = null, opts = {}) {
             const zone = isIndoor && buildingId ? buildingId : 'outdoor';
             // Never place an outdoor NPC inside a building
             if(zone === 'outdoor' && pointInSolids(x, z, 0.6)) return null;
-            const spec = npcSpec(color, zone);
+            let spec = npcSpec(color, zone);
+            for(let k = 0; k < 20 && opts.sex && spec.sex !== opts.sex; k++) spec = npcSpec(color, zone);
+            if(opts.spec) spec = Object.assign(spec, opts.spec);
             const group = new THREE.Group();
             HUMAN_LOD = 0.4;
             const far = buildHuman(Object.assign({}, spec, {lite: true}));
@@ -2453,7 +2494,9 @@
             group.add(far);
             group.position.set(x, y, z);
             group.rotation.y = Math.random() * 0.6 - 0.3;
-            group.userData = {zone, isNPC: true, spec, far, rig: null, phase: Math.random() * 20, baseRot: group.rotation.y};
+            group.userData = {zone, isNPC: true, spec, far, rig: null, phase: Math.random() * 20, baseRot: group.rotation.y, color, speaker: opts.speaker || null};
+            if(opts.child) group.scale.setScalar(0.62);
+            if(opts.glow) far.add(glowSprite(3, opts.glow));
             zoneRoot(zone).add(group);
             npcs.push(group);
             return group;
@@ -2518,8 +2561,13 @@
             const pull = new THREE.Mesh(new THREE.TorusGeometry(0.13 * s, 0.022 * s, 8, 20, Math.PI), iron); pull.rotation.z = Math.PI; pull.position.set(1.7 * W, H * 0.47, 0.15); hinge.add(pull);
             root.add(hinge);
 
-            const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.3, 16, 16), new THREE.MeshStandardMaterial({color: 0x9fd0ff, emissive: 0x4a9eff, emissiveIntensity: 2.0}));
-            beacon.position.set(0, H + (arch ? W + 0.9 * s : 0.9 * s), 0.6);
+            // A wall lantern on an iron bracket beside the door: it glows when the door can be entered
+            const lx = W + (arch ? 0.95 : 0.75) * s;
+            const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.5), iron); bracket.position.set(lx, H * 0.72, 0.3); root.add(bracket);
+            const cage = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.42, 6, 1, true), iron); cage.position.set(lx, H * 0.72 - 0.25, 0.55); root.add(cage);
+            const cap = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.18, 6), iron); cap.position.set(lx, H * 0.72 - 0.0, 0.55); root.add(cap);
+            const beacon = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.1, 0.36, 6), new THREE.MeshStandardMaterial({color: 0xffe2a0, emissive: 0xffb84a, emissiveIntensity: 2.0}));
+            beacon.position.set(lx, H * 0.72 - 0.25, 0.55);
             root.add(beacon);
 
             root.userData = {
@@ -2633,7 +2681,7 @@
             const W = 28, H = 17, D = 38;
             add(new THREE.BoxGeometry(W, H, D), stone, x, y + H / 2, z);
             add(new THREE.BoxGeometry(W + 0.6, 0.6, D + 0.6), stoneS, x, y + H - 0.3, z);            // cornice
-            add(new THREE.BoxGeometry(W + 0.5, 1.2, D + 0.5), stoneS, x, y + 0.6, z);                // plinth
+            plinthRing(add, stoneS, x, z, W, D, 1.2, 0.25, 2.35, y);                               // plinth, open at the door
             // Pitched roof, ridge running along the nave
             const half = W / 2 + 0.8, rise = 9, depth = D + 1.6, slope = Math.hypot(half, rise), ang = Math.atan2(rise, half);
             for(const sx of [-1, 1]) add(new THREE.BoxGeometry(slope, 0.35, depth), tiles, x + sx * half / 2, y + H + rise / 2, z, 0, 0, -sx * ang);
@@ -2704,7 +2752,7 @@
 
             add(new THREE.BoxGeometry(w, h, d), stone, x, h / 2, z);
             add(new THREE.BoxGeometry(w + 1.2, 1.1, d + 1.2), trim, x, h + 0.55, z);                       // cornice
-            add(new THREE.BoxGeometry(w + 0.6, 1.4, d + 0.6), trim, x, 0.7, z);                             // plinth
+            plinthRing(add, trim, x, z, w, d, 1.4, 0.3, 1.65 * sc + 0.15);                                 // plinth, open at the door
             add(new THREE.BoxGeometry(w + 0.4, 0.4, d + 0.4), trim, x, h * 0.58, z);                        // string course
 
             // Ground-floor arcade along the front (blind arches with piers), leaving the doorway clear
@@ -2824,59 +2872,62 @@
             const pots = (px, pz, n) => { for(let i = 0; i < n; i++) { const ox = px + (i - (n - 1) / 2) * 0.7; add(new THREE.CylinderGeometry(0.22, 0.16, 0.38, 10), M.pot, ox, 0.19, pz); add(new THREE.SphereGeometry(0.3, 8, 6), M.leaf, ox, 0.55, pz); add(new THREE.SphereGeometry(0.12, 6, 5), M.bloom, ox + 0.1, 0.72, pz + 0.12); } };
             return {M, add, win, balcony, pots};
         }
+        // A base course (plinth) hugging the walls, with a clean gap for the doorway so nothing crosses the door
+        function plinthRing(addFn, mat, cx, cz, W, D, h, out, doorHalf, y0 = 0) {
+            const t = out + 0.35, fw = W / 2 + out - doorHalf, fz = cz + D / 2 + out - t / 2;
+            addFn(new THREE.BoxGeometry(W + out * 2, h, t), mat, cx, y0 + h / 2, cz - D / 2 - out + t / 2);
+            for(const s of [-1, 1]) {
+                addFn(new THREE.BoxGeometry(t, h, D + out * 2), mat, cx + s * (W / 2 + out - t / 2), y0 + h / 2, cz);
+                addFn(new THREE.BoxGeometry(fw, h, t), mat, cx + s * (doorHalf + fw / 2), y0 + h / 2, fz);
+            }
+        }
         // Whitewashed Spanish home: one or two storeys, hip roof of terracotta, rejas, a balcony and flower pots
         function createSpanishHome(x, z, id) {
-            _seed = 61 + (x * 13 + z * 7 | 0);
+            _seed = 61 + Math.abs(x * 13 + z * 7 | 0);
             const {M, add, win, balcony, pots} = spanishParts(x, z);
-            const W = 10 + Math.floor(rnd() * 3) * 1.5, D = 9, two = rnd() < 0.6, H = two ? 7 : 4.2;
+            const W = 10 + Math.floor(rnd() * 3) * 1.5, D = 9, two = rnd() < 0.6, H = two ? 8.4 : 5.4;
             add(new THREE.BoxGeometry(W, H, D), M.stucco, 0, H / 2, 0);
-            add(new THREE.BoxGeometry(W + 0.2, 0.7, D + 0.2), M.trim, 0, 0.35, 0);                 // whitewashed plinth
+            plinthRing(add, M.trim, 0, 0, W, D, 0.7, 0.1, 1.55);                                    // whitewashed base, open at the door
             add(new THREE.BoxGeometry(W + 0.5, 0.2, D + 0.5), M.trim, 0, H + 0.05, 0);            // cornice
             add(hipRoof(W + 1.2, D + 1.2, 2.2, M.tiles), M.tiles, 0, H + 0.12, 0);
             add(new THREE.BoxGeometry(0.9, 1.6, 0.9), M.stucco, W * 0.25, H + 1.6, -D * 0.15);      // chimney
             add(new THREE.BoxGeometry(1.2, 0.25, 1.2), M.tiles, W * 0.25, H + 2.5, -D * 0.15);
             const fz = D / 2;
-            for(const sx of [-1, 1]) win(sx * W * 0.3, 1.9, fz, 1.1, 1.4);
-            if(two) { balcony(0, 3.9, fz, 1.6); for(const sx of [-1, 1]) win(sx * W * 0.32, 5.2, fz, 0.9, 1.2); }
-            // Arched doorway surround in stone-white
-            add(new THREE.BoxGeometry(2.0, 0.35, 0.2), M.trim, 0, 3.0, fz + 0.06);
-            for(const sx of [-1, 1]) add(new THREE.BoxGeometry(0.25, 2.9, 0.2), M.trim, sx * 0.95, 1.45, fz + 0.06);
+            for(const sx of [-1, 1]) win(sx * W * 0.3, 2.1, fz, 1.1, 1.4);
+            if(two) { balcony(0, 5.4, fz, 1.6); for(const sx of [-1, 1]) win(sx * W * 0.3, 6.6, fz, 0.9, 1.2); }
             pots(-W * 0.3, fz + 0.9, 2); pots(W * 0.3, fz + 0.9, 2);
             createDoor(x, 0, z + fz, {leadsToInterior: true, buildingId: id});
             addSolid(x, z, W + 0.4, D + 0.4, H + 2);
             return {W, D};
         }
-        // Historic condominium: three storeys of flats over a stone arcade, rows of iron balconies, terracotta roof
+        // Historic condominium: flats over a tall stone arcade, rows of iron balconies, terracotta roof
         function createCondominium(x, z, id) {
-            _seed = 83 + (x * 11 + z * 5 | 0);
+            _seed = 83 + Math.abs(x * 11 + z * 5 | 0);
             const {M, add, win, balcony, pots} = spanishParts(x, z);
-            const W = 20, D = 11, FH = 3.3, floors = 3 + (rnd() < 0.4 ? 1 : 0), H = FH * floors + 0.6;
+            const W = 20, D = 11, G = 5.6, FH = 3.3, upper = 2 + (rnd() < 0.4 ? 1 : 0), H = G + FH * upper + 0.4;
             const stone = texMat(ashlarTex(3, 1), {color: 0xd8cbb2, bumpScale: 0.03});
             add(new THREE.BoxGeometry(W, H, D), M.stucco, 0, H / 2, 0);
-            add(new THREE.BoxGeometry(W + 0.2, FH, D + 0.2), stone, 0, FH / 2, 0);                  // rusticated ground floor
-            for(let f = 1; f <= floors; f++) add(new THREE.BoxGeometry(W + 0.3, 0.18, D + 0.3), M.trim, 0, f * FH, 0);   // string courses
+            plinthRing(add, stone, 0, 0, W, D, G, 0.12, 2.1);                                       // rusticated ground storey, open at the door
+            for(let f = 0; f <= upper; f++) add(new THREE.BoxGeometry(W + 0.3, 0.18, D + 0.3), M.trim, 0, G + f * FH, 0);   // string courses
             add(new THREE.BoxGeometry(W + 0.9, 0.35, D + 0.9), M.trim, 0, H, 0);                    // deep cornice
             add(hipRoof(W + 1.6, D + 1.6, 2.6, M.tiles), M.tiles, 0, H + 0.17, 0);
             for(const cx of [-W * 0.3, W * 0.3]) { add(new THREE.BoxGeometry(1, 1.8, 1), M.stucco, cx, H + 1.8, -1); add(new THREE.BoxGeometry(1.3, 0.25, 1.3), M.tiles, cx, H + 2.8, -1); }
-            const fz = D / 2;
-            // Ground-floor arcade of round arches (shops and the main entrance in the middle bay)
+            const fz = D / 2 + 0.12;
+            // Ground-floor arcade of round arches (shops either side; the main entrance has the middle bay to itself)
             const bays = 5, bw = W / bays;
             for(let b = 0; b < bays; b++) {
-                const bx = -W / 2 + bw * (b + 0.5);
                 if(b === 2) continue;
-                add(new THREE.BoxGeometry(bw * 0.62, 2.1, 0.1), M.wood, bx, 1.15, fz + 0.06);
-                add(roundArchGeo(bw * 0.62, 0), M.wood, bx, 2.2, fz + 0.07);
+                const bx = -W / 2 + bw * (b + 0.5);
+                add(new THREE.BoxGeometry(bw * 0.62, 2.6, 0.1), M.wood, bx, 1.4, fz + 0.06);
+                add(roundArchGeo(bw * 0.62, 0), M.wood, bx, 2.7, fz + 0.07);
                 if(b % 2 === 0) pots(bx, fz + 0.8, 1);
             }
-            add(new THREE.BoxGeometry(2.4, 0.4, 0.25), stone, 0, 3.05, fz + 0.1);
             // Upper floors: a balcony in every other bay, windows between
-            for(let f = 1; f < floors; f++) for(let b = 0; b < bays; b++) {
-                const bx = -W / 2 + bw * (b + 0.5), by = f * FH + 0.1;
-                if((b + f) % 2 === 0) balcony(bx, by, fz, 1.4); else win(bx, by + 1.3, fz, 1.0, 1.5);
+            for(let f = 0; f < upper; f++) for(let b = 0; b < bays; b++) {
+                const bx = -W / 2 + bw * (b + 0.5), by = G + f * FH + 0.1;
+                if((b + f) % 2 === 0) balcony(bx, by, fz - 0.12, 1.4); else win(bx, by + 1.3, fz - 0.12, 1.0, 1.5);
             }
-            // Painted sign of the house saint over the entry
-            add(new THREE.BoxGeometry(0.9, 1.1, 0.08), new THREE.MeshStandardMaterial({color: 0x2a5aa0, roughness: 0.6}), 0, FH + 1.0, fz + 0.06);
-            createDoor(x, 0, z + fz, {leadsToInterior: true, buildingId: id, arch: true});
+            createDoor(x, 0, z + D / 2, {leadsToInterior: true, buildingId: id, arch: true});
             addSolid(x, z, W + 0.4, D + 0.4, H + 2);
             return {W, D};
         }
@@ -3129,7 +3180,7 @@
             for(const sz of [-0.9, 0.9]) for(const sx of [-0.35, 0.35]) add(new THREE.BoxGeometry(0.08, 0.62, 0.08), wood, sx, 0.31, sz);
             add(new THREE.BoxGeometry(1.0, 0.02, 2.4), cloth, 0, 0.67, 0);
             for(const sx of [-0.5, 0.5]) add(new THREE.BoxGeometry(0.02, 0.4, 2.4), cloth, sx, 0.48, 0);
-            addOutdoor(g); addSolid(x, z, 1.4, 1.4, 1); return g;
+            g.userData.prop = true; addOutdoor(g); addSolid(x, z, 1.4, 1.4, 1); return g;
         }
         // Lay a person down (on a bier, a bed or the ground); they keep still until raised
         function layDown(npc, y = 0.7) {
@@ -3181,21 +3232,28 @@
         // Grow wings, rise, fly to a point, land and fold the wings away
         function flyTo(tx, tz, onLand) {
             const p = playerModel.position, sx = p.x, sz = p.z;
-            const dx = tx - sx, dz = tz - sz, dist = Math.hypot(dx, dz);
-            const ex = tx - dx / dist * 1.8, ez = tz - dz / dist * 1.8;
+            const dx = tx - sx, dz = tz - sz, dist = Math.hypot(dx, dz) || 1;
+            let ex = tx - dx / dist * 1.8, ez = tz - dz / dist * 1.8;
+            for(let k = 0; k < 30 && pointInSolids(ex, ez, 0.7); k++) { ex -= dx / dist * 0.8; ez -= dz / dist * 0.8; }
+            // Clear every roof and tower along the way
+            let roof = 0;
+            for(let i = 0; i <= 60; i++) { const u = i / 60, x = sx + (ex - sx) * u, z = sz + (ez - sz) * u; for(const b of solids) if(x > b.minX - 3 && x < b.maxX + 3 && z > b.minZ - 3 && z < b.maxZ + 3) roof = Math.max(roof, b.h || 10); }
+            const height = Math.max(6, roof + 4);
             const wings = makeWings(); wings.scale.setScalar(0.01); playerModel.add(wings);
             miracleLock = true; isMoving = false;
-            const fly = Math.max(2.5, dist / 9), dur = 1.0 + fly + 1.2, height = 4 + dist * 0.09;
+            const grow = 1.0, climb = height / 6, cross = Math.max(2, dist / 10), fall = height / 6, fold = 1.0;
+            const dur = grow + climb + cross + fall + fold;
             playerModel.rotation.y = Math.atan2(dx, dz);
             showMiracle('🕊️ Wings of the Angel!');
             runMiracle(dur, t => {
                 const T = t * dur, flap = Math.sin(T * 9);
-                if(T < 1.0) wings.scale.setScalar(ease(T));
-                else if(T < 1.0 + fly) {
-                    const u = ease((T - 1.0) / fly);
-                    p.x = sx + (ex - sx) * u; p.z = sz + (ez - sz) * u; p.y = Math.sin(u * Math.PI) * height;
-                } else { p.x = ex; p.z = ez; p.y = 0; wings.scale.setScalar(Math.max(0.01, 1 - ease((T - 1.0 - fly) / 1.2))); }
-                wings.children.forEach(w => { w.rotation.y = w.userData.side * (T > 1.0 && T < 1.0 + fly ? 0.35 + flap * 0.45 : 0.25 + Math.sin(T * 2) * 0.05); w.rotation.x = 0.15; });
+                let flying = false;
+                if(T < grow) wings.scale.setScalar(ease(T / grow));
+                else if(T < grow + climb) { flying = true; p.x = sx; p.z = sz; p.y = height * ease((T - grow) / climb); }
+                else if(T < grow + climb + cross) { flying = true; const u = ease((T - grow - climb) / cross); p.x = sx + (ex - sx) * u; p.z = sz + (ez - sz) * u; p.y = height; }
+                else if(T < grow + climb + cross + fall) { flying = true; p.x = ex; p.z = ez; p.y = height * (1 - ease((T - grow - climb - cross) / fall)); }
+                else { p.x = ex; p.z = ez; p.y = 0; wings.scale.setScalar(Math.max(0.01, 1 - ease((T - grow - climb - cross - fall) / fold))); }
+                wings.children.forEach(w => { w.rotation.y = w.userData.side * (flying ? 0.35 + flap * 0.45 : 0.25 + Math.sin(T * 2) * 0.05); w.rotation.x = 0.15; });
             }, () => { playerModel.remove(wings); p.y = 0; miracleLock = false; if(onLand) onLand(); });
         }
         // Lower a person held in the air gently to the ground
@@ -3229,6 +3287,297 @@
                 m.scale.set(1.3, 0.75, 0.9); m.rotation.y = a; m.visible = false; m.userData.anim = true; addOutdoor(m); loaves.push(m);
             }
             runMiracle(3.5, t => { const k = Math.floor(t * loaves.length); loaves.forEach((l, i) => { if(i <= k && !l.visible) { l.visible = true; l.scale.multiplyScalar(1); } }); });
+        }
+
+        // ---------- Scripture shared by friendly townsfolk ----------
+        const FRIEND_VERSES = [
+            "They shall be scattered abroad to eat, and shall murmur if they be not filled.\nBut I will sing thy strength: and will extol thy mercy in the morning. For thou art become my support, and my refuge, in the day of my trouble.\n\nUnto thee, O my helper, will I sing, for thou art God my defence: my God my mercy. ~Psalm 59:15-17",
+            "Something that makes me happy is this one:\nI will bless the LORD at all times; His praise will always be on my lips. ~Psalm 34:1",
+            "Then what Jesus spoke was this at the Last Supper:\nAnd taking bread, he gave thanks and broke it and gave it to them, saying: “This is my body, which is given for you. Do this as a commemoration of me. ~Luke 22:19",
+            "Here's my favorite Bible verse:\nRejoice at all times. ~1 Thessalonians 5:16",
+            "Rejoice in the Lord always; again, I say, rejoice. Let your modesty be known to all men. The Lord is nigh. Be nothing solicitous; but in every thing, by prayer and supplication, with thanksgiving, let your petitions be made known to God. And the peace of God, which surpasseth all understanding, keep your hearts and minds in Christ Jesus. ~Philippians 4:4-7",
+            "I have a message for you: The grace of our Lord Jesus Christ be with your spirit. Amen. ~Philippians 4:23",
+            "I love these verses:\nFor the rest, brethren, whatsoever things are true, whatsoever modest, whatsoever just, whatsoever holy, whatsoever lovely, whatsoever of good fame, if there be any virtue, if any praise of discipline, think on these things. The things which you have both learned, and received, and heard, and seen in me, these do ye, and the God of peace shall be with you. ~Philippians 4:8-9",
+            "I'll share bible verses with you from joy in my heart! Blessed be the God and Father of our Lord Jesus Christ, who hath blessed us with spiritual blessings in heavenly places, in Christ: As he chose us in him before the foundation of the world, that we should be holy and unspotted in his sight in charity. ~Ephesians 1:3-4 then more: Unto the praise of the glory of his grace, in which he hath graced us in his beloved son. In whom we have redemption through his blood, the remission of sins, according to the riches of his grace Ephesians 1:6-7",
+            "These are the beatitudes which Jesus spoke to us all to learn from. God bless all who understand them\n\nBlessed are the poor in spirit: for theirs is the kingdom of heaven.\n\nBlessed are they that mourn: for they shall be comforted.\n\nBlessed are the meek: for they shall possess the land.\n\nBlessed are they that hunger and thirst after justice: for they shall have their fill.\n\nBlessed are the merciful: for they shall obtain mercy.\n\nBlessed are the clean of heart: for they shall see God.\n\nBlessed are the peacemakers: for they shall be called children of God.\n\nBlessed are they that suffer persecution for justice' sake: for theirs is the kingdom of heaven.\n\nBlessed are ye when they shall revile you, and persecute you, and speak all that is evil against you, untruly, for my sake:\nBe glad and rejoice, for your reward is very great in heaven. For so they persecuted the prophets that were before you.",
+            "I remember these verses and I love them. They're these\n\nYou have heard that it hath been said, An eye for an eye, and a tooth for a tooth. But I say to you not to resist evil: but if one strike thee on thy right cheek, turn to him also the other: And if a man will contend with thee in judgment, and take away thy coat, let go thy cloak also unto him. And whosoever will force thee one mile, go with him other two, Give to him that asketh of thee and from him that would borrow of thee turn not away. ...Be you therefore perfect, as also your heavenly Father is perfect. Matthew 5:38-42, 48",
+            "I loved when you shared these Bible verses: You are the salt of the earth. But if the salt lose its savour, wherewith shall it be salted? It is good for nothing any more but to be cast out, and to be trodden on by men.\n\nYou are the light of the world. A city seated on a mountain cannot be hid. Neither do men light a candle and put it under a bushel, but upon a candlestick, that it may shine to all that are in the house. So let your light shine before men, that they may see your good works, and glorify your Father who is in heaven. ~Matthew 5:13-16"
+        ];
+        // Split long passages into pages that fit the phone dialogue box, breaking at blank lines and sentence ends
+        function pageText(text, max = 300) {
+            const out = [];
+            for(const para of text.split(/\n\s*\n/)) {
+                let cur = '';
+                for(const s of para.match(/[^.:;!?]+[.:;!?]*["”]?\s*|.+$/g) || [para]) {
+                    if((cur + s).length > max && cur) { out.push(cur.trim()); cur = ''; }
+                    cur += s;
+                }
+                if(cur.trim()) {
+                    if(out.length && (out[out.length - 1] + '\n\n' + cur).length <= max && !/\n\n/.test(text.slice(0, 0))) out[out.length - 1] += '\n\n' + cur.trim();
+                    else out.push(cur.trim());
+                }
+            }
+            return out;
+        }
+        function nearestTalker() {
+            if(!playerModel) return null;
+            const zone = activeZone(), p = playerModel.position;
+            let best = 2.8, hit = null;
+            for(const n of npcs) if(n.userData.talk && n.userData.zone === zone) { const d = Math.hypot(n.position.x - p.x, n.position.z - p.z); if(d < best) { best = d; hit = n; } }
+            return hit;
+        }
+        function talkTo(npc) {
+            const t = npc.userData.talk;
+            npc.rotation.y = Math.atan2(playerModel.position.x - npc.position.x, playerModel.position.z - npc.position.z);
+            dialogueQueue = pageText(t.text).map(s => ({speaker: t.name, text: s}));
+            showDialogue(dialogueQueue[0]);
+        }
+        // People are solid: you squeeze past them, and the ones standing step a little aside
+        function resolvePeople(p, zone) {
+            for(const n of npcs) {
+                if(n.userData.zone !== zone) continue;
+                const dx = p.x - n.position.x, dz = p.z - n.position.z, d = Math.hypot(dx, dz), minD = PLAYER_RADIUS + 0.34 * n.scale.y + 0.06;
+                if(d >= minD || d < 1e-4) continue;
+                const ux = dx / d, uz = dz / d, push = minD - d;
+                const canMove = !n.userData.still && n.position.y < 0.05 && !(zone === 'outdoor' && pointInSolids(n.position.x - ux * push, n.position.z - uz * push, 0.35));
+                if(canMove) { n.position.x -= ux * push * 0.35; n.position.z -= uz * push * 0.35; }
+                const share = canMove ? 0.65 : 1;
+                const nx = p.x + ux * push * share, nz = p.z + uz * push * share;
+                if(!collides(nx, p.z)) p.x = nx;
+                if(!collides(p.x, nz)) p.z = nz;
+            }
+        }
+
+        // ---------- Vincent's sermons to the crowds (as given by Sam) ----------
+        const SERMONS = [
+            "Seek ye therefore first the kingdom of God, and his justice, and all these things shall be added unto you. ~Matthew 6:33",
+            "The light of thy body is thy eye. If thy eye be single, thy whole body shall be lightsome. But if thy eye be evil thy whole body shall be darksome. If then the light that is in thee, be darkness: the darkness itself how great shall it be!\n\nNo man can serve two masters. For either he will hate the one, and love the other: or he will sustain the one, and despise the other. You cannot serve God and mammon. ~Matthew 6:22-24",
+            "Fools! Do you think all people go to heaven? Do you think you may not be among the damned as well by being irreconcilably disobedient. I say repent for it was said: Enter ye in at the narrow gate: for wide is the gate, and broad is the way that leadeth to destruction, and many there are who go in thereat. How narrow is the gate, and strait is the way that leadeth to life: and few there are that find it! ~Matthew 7:13-14",
+            "This is something you must all learn as your hearts soften which are the words Jesus spoke:\nListen, O Israel. The Lord your God is one God. And you shall love the Lord your God from your whole heart, and from your whole soul, and from your whole mind, and from your whole strength. This is the first commandment.’ ~Mark 12:29-30\n\nJesus quoted Deuteronomy 6:4, the opening of the Shema, Israel’s central confession of faith. Moses gave these words as Israel prepared to enter the Promised Land, calling the covenant people to remember the God who redeemed them and to live wholly for Him."
+        ];
+        function addSermon(t, n) {
+            const D = t.userData.dialogue || [], L = t.userData.label || '';
+            if(!(/preach|convert/.test(t.userData.type) || /Preach|Sermon/.test(L)) || /Arabic|Hebrew/.test(L)) return n;
+            const vi = D.findIndex(d => /^(Vincent|Saint Vincent)/.test(d.speaker));
+            const who = vi >= 0 ? D[vi].speaker : 'Vincent';
+            D.splice(vi >= 0 ? vi + 1 : 0, 0, ...pageText(SERMONS[n % SERMONS.length]).map(text => ({speaker: who, text})));
+            t.userData.dialogue = D;
+            return n + 1;
+        }
+
+        // ---------- Scene staging ----------
+        const PLAYER_SPEAKER = /^(Narrator|Vincent|Young Vincent|You \(|Saint Vincent)/;
+        const GROUP_SPEAKER = /(Crowd|Villagers|Students|Disciples|Cardinals|Clergy|Listeners|Muslims|Jews|Scholars|Bishops|All Present|Brothers|Councillors|Witnesses|Mourners|People|Family)$/i;
+        function roleOf(name) {
+            const r = {color: 0x5a4a3a, sex: null, child: false};
+            if(/Pope|Benedict|Callixtus/.test(name)) { r.color = 0xff0000; r.sex = 'm'; }
+            else if(/Cardinal/.test(name)) { r.color = 0x8b0000; r.sex = 'm'; }
+            else if(/Bishop/.test(name)) { r.color = 0x9b59b6; r.sex = 'm'; }
+            else if(/Prior|Friar|Brother|Dominican|Dominic/.test(name)) { r.color = 0x111111; r.sex = 'm'; }
+            else if(/Priest|Rabbi/.test(name)) { r.color = /Rabbi/.test(name) ? 0x000080 : 0x000000; r.sex = 'm'; }
+            else if(/Midwife/.test(name)) { r.color = 0xffffff; r.sex = 'f'; }
+            else if(/Muslim|Moor|Imam/.test(name)) { r.color = 0x006400; r.sex = 'm'; }
+            if(/Woman|Mother|Widow|Sister|Daughter|Girl|Wife|Maria|Isabella|Teresa|Ana\b|Neighbor|Lady|Nun/.test(name)) r.sex = 'f';
+            else if(!r.sex && /Man|Father|Husband|Boy|Son\b|William|Shepherd|Soldier|Mason|Witness|Doctor|Physician|Scholar|Professor|Student|Classmate|King|Councillor|Mourner|Head/.test(name)) r.sex = 'm';
+            if(/Boy|Girl|Child|Little/.test(name)) r.child = true;
+            if(/Christ/.test(name)) r.heavenly = 'christ';
+            else if(/St\. Dominic/.test(name)) { r.heavenly = 'saint'; r.color = 0x111111; r.sex = 'm'; }
+            else if(/St\. Francis/.test(name)) { r.heavenly = 'saint'; r.color = 0x6a4a2a; r.sex = 'm'; r.spec = {upper: 0x6a4a30, lower: {type: 'robe', color: 0x6a4a30}, sleeve: 0x6a4a30, hairStyle: 'tonsure', beard: 1, chaperon: null, head: null}; }
+            else if(/God the Father/.test(name)) r.heavenly = 'light';
+            return r;
+        }
+        const SPECIAL_COLORS = [0xff0000, 0x8b0000, 0x9b59b6, 0x111111, 0x000000, 0x000080, 0xffffff, 0x006400];
+        function npcsNear(zone, x, z, r) { return npcs.filter(n => n.userData.zone === zone && Math.hypot(n.position.x - x, n.position.z - z) < r); }
+        function freeSpotAround(zone, x, z, r0, r1, faceAway = 0) {
+            for(let k = 0; k < 48; k++) {
+                const a = faceAway + (k % 12) / 12 * Math.PI * 2, r = r0 + (r1 - r0) * Math.floor(k / 12) / 3;
+                const px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r;
+                if(zone === 'outdoor' && pointInSolids(px, pz, 0.7)) continue;
+                if(zone !== 'outdoor' && (Math.abs(px) > 9 || Math.abs(pz) > 9)) continue;
+                if(npcs.some(n => n.userData.zone === zone && Math.hypot(n.position.x - px, n.position.z - pz) < 1.1)) continue;
+                if(interactables.some(t => t.userData.zone === zone && Math.hypot(t.position.x - px, t.position.z - pz) < 1.4)) continue;
+                return [px, pz];
+            }
+            return null;
+        }
+        function spawnFor(name, zone, x, z) {
+            const r = roleOf(name), spot = freeSpotAround(zone, x, z, 1.8, 3.2);
+            if(!spot) return null;
+            if(r.heavenly === 'light') {
+                const s = glowSprite(7, 0xfff4d0); s.position.set(spot[0], 5, spot[1]); zoneRoot(zone).add(s);
+                return null;
+            }
+            const spec = r.heavenly === 'christ' ? {sex: 'm', hairStyle: 'long', hair: 0x4a3020, beard: 1, upper: 0xf4f0e6, lower: {type: 'robe', color: 0xf4f0e6}, sleeve: 0xf4f0e6, cloak: 0xa01828, head: null, shoes: 0x6a4a2a, sandals: true} : r.spec;
+            const n = createNPC(spot[0], 0, spot[1], r.color, zone !== 'outdoor', zone !== 'outdoor' ? zone : null, {sex: r.sex, child: r.child, speaker: name, spec, glow: r.heavenly ? 0xfff2c0 : 0});
+            if(n) n.rotation.y = Math.atan2(x - spot[0], z - spot[1]);
+            return n;
+        }
+        // Small canvas text sprite (speech, nameplates)
+        function textSprite(text, color = '#fff6d8', bg = 'rgba(26,20,40,0.82)') {
+            const c = document.createElement('canvas'), x = c.getContext('2d'), fs = 34;
+            x.font = `bold ${fs}px Georgia, serif`;
+            const w = Math.min(900, Math.ceil(x.measureText(text).width) + 36);
+            c.width = w; c.height = fs + 26;
+            x.font = `bold ${fs}px Georgia, serif`;
+            x.fillStyle = bg; x.beginPath(); const R = 16; x.moveTo(R, 0); x.arcTo(w, 0, w, c.height, R); x.arcTo(w, c.height, 0, c.height, R); x.arcTo(0, c.height, 0, 0, R); x.arcTo(0, 0, w, 0, R); x.fill();
+            x.strokeStyle = '#d4af37'; x.lineWidth = 3; x.stroke();
+            x.fillStyle = color; x.textBaseline = 'middle'; x.fillText(text, 18, c.height / 2 + 1);
+            const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
+            const s = new THREE.Sprite(new THREE.SpriteMaterial({map: t, transparent: true, depthTest: false, fog: false}));
+            s.scale.set(w / c.height * 0.42, 0.42, 1); s.renderOrder = 20;
+            return s;
+        }
+        function sayAbove(npc, text, secs = 5) {
+            if(!npc) return;
+            const s = textSprite(text); s.position.set(npc.position.x, 2.6 * (npc.scale.y || 1) + 0.2, npc.position.z);
+            zoneRoot(npc.userData.zone).add(s);
+            runMiracle(secs, t => { s.position.y += 0.002; s.material.opacity = t > 0.8 ? (1 - t) * 5 : 1; }, () => { if(s.parent) s.parent.remove(s); });
+        }
+        // Blindfold of white linen around the eyes; it falls away when sight returns
+        function addBlindfold(npc) {
+            const band = new THREE.Mesh(new THREE.CylinderGeometry(0.118, 0.118, 0.06, 16, 1, true), new THREE.MeshStandardMaterial({color: 0xf2eee4, roughness: 0.9, side: THREE.DoubleSide}));
+            band.position.set(0, 1.735, 0.006); band.userData.anim = true;
+            npc.add(band); npc.userData.blindfold = band;
+        }
+        function restoreSight(npc) {
+            const band = npc && npc.userData.blindfold;
+            if(band) runMiracle(1.6, t => { band.position.y = 1.735 - ease(t) * 1.7; band.rotation.x = t * 2; band.position.z = 0.15 + t * 0.2; }, () => npc.remove(band));
+            if(npc) { const g = glowSprite(1.4, 0xffffff); g.position.set(0, 1.74, 0.2); npc.add(g); runMiracle(2, t => g.material.opacity = 1 - t, () => npc.remove(g)); sayAbove(npc, 'I can see!', 4); }
+        }
+        // Rings of sound travel to the deaf and they hear
+        function openEars(npc) {
+            if(!npc) return;
+            const from = playerModel.position.clone(), to = npc.position.clone();
+            for(let i = 0; i < 4; i++) {
+                const ring = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.03, 6, 28), new THREE.MeshBasicMaterial({color: 0xffe9a8, transparent: true}));
+                zoneRoot(npc.userData.zone).add(ring);
+                runMiracle(1.6 + i * 0.25, t => { const u = Math.max(0, (t * (1.6 + i * 0.25) - i * 0.25) / 1.6); ring.position.lerpVectors(from, to, u); ring.position.y = 1.6; ring.lookAt(to.x, 1.6, to.z); ring.scale.setScalar(1 + u * 1.5); ring.material.opacity = 1 - u; }, () => { if(ring.parent) ring.parent.remove(ring); });
+            }
+            healLame(npc); sayAbove(npc, 'I can hear!', 4);
+        }
+        // A straw mat for the sick and dying
+        function addMat(npc) {
+            const mat = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.06, 2.1), new THREE.MeshStandardMaterial({color: 0xb89a62, roughness: 1}));
+            mat.position.set(npc.position.x, 0.03, npc.position.z - 0.8); mat.receiveShadow = true; addOutdoor(mat);
+            layDown(npc, 0.08);
+        }
+        // Peaceful light coming down on the dying
+        function peaceLight(npc) {
+            if(!npc) return;
+            const g = glowSprite(3, 0xfff6d8); g.position.set(npc.position.x, 6, npc.position.z); zoneRoot(npc.userData.zone).add(g);
+            runMiracle(3, t => { g.position.y = 6 - ease(t) * 5; g.material.opacity = t < 0.8 ? 1 : (1 - t) * 5; }, () => { if(g.parent) g.parent.remove(g); });
+        }
+        // Listeners bow and fold their hands; small lights rise from them
+        function crowdResponds(zone, x, z, words) {
+            const near = npcsNear(zone, x, z, 11);
+            near.forEach((n, i) => {
+                n.userData.prayUntil = performance.now() + 9000;
+                const m = glowSprite(0.6, 0xffe38a); m.position.set(n.position.x, 1.8, n.position.z); zoneRoot(zone).add(m);
+                runMiracle(3 + (i % 5) * 0.3, t => { m.position.y = 1.8 + t * 6; m.material.opacity = 1 - t; }, () => { if(m.parent) m.parent.remove(m); });
+            });
+            if(words) near.slice(0, 4).forEach((n, i) => setTimeout(() => sayAbove(n, words[i % words.length], 4), i * 350));
+        }
+        const TONGUE_WORDS = {
+            Greek: ['Τὸν ἀκούομεν!', 'In our own Greek!'], German: ['Wir verstehen ihn!', 'In unserer Sprache!'], Hungarian: ['Értjük őt!', 'Magyarul hallom!'],
+            Sardinian: ['Lu cumprendimus!', 'In sardu!'], Arabic: ['نفهمه', 'He speaks our tongue!'], Hebrew: ['אנו מבינים', 'He speaks our tongue!']
+        };
+        // Spread several of the same miracle across the map, each in its own neighbourhood with its own people
+        function spreadSections() {
+            const skip = ['FUNERAL', 'WINGS', 'MASON', 'RESURRECTION', 'VISION', 'BIRTH'];
+            if(skip.includes(currentChapter)) return;
+            const MIR = /heal|resurrect|multiply|minister|rites|visit/;
+            const tasks = interactables.filter(t => t.userData.zone === 'outdoor' && MIR.test(t.userData.type));
+            if(tasks.length < 2) return;
+            const close = tasks.some((a, i) => tasks.some((b, j) => j > i && Math.hypot(a.position.x - b.position.x, a.position.z - b.position.z) < 14));
+            if(!close) return;
+            const anchors = [];
+            for(let k = 0; k < 400 && anchors.length < tasks.length; k++) {
+                const a = -Math.PI * 0.95 + (k * 2.39996) % (Math.PI * 1.9), r = 22 + (k % 5) * 6;
+                const x = Math.round(Math.sin(a) * r * 1.25), z = Math.round(-6 - Math.cos(a) * r);
+                if(Math.abs(x) > 48 || z < -58 || z > 30) continue;
+                if(pointInSolids(x, z, 7) || pointInSolids(x, z - 13, 7)) continue;
+                if(anchors.some(p => Math.hypot(p[0] - x, p[1] - z) < 24)) continue;
+                if(Math.hypot(x, z) < 12) continue;
+                anchors.push([x, z]);
+            }
+            tasks.forEach((t, i) => {
+                if(!anchors[i]) return;
+                const ox = t.position.x, oz = t.position.z, nx = anchors[i][0], nz = anchors[i][1], dx = nx - ox, dz = nz - oz;
+                // Move the people and props that belong to this miracle
+                npcs.forEach(n => { if(n.userData.zone === 'outdoor' && Math.hypot(n.position.x - ox, n.position.z - oz) < 3.2) { n.position.x += dx; n.position.z += dz; } });
+                outdoorRoot.children.forEach(o => { if((o.userData.anim || o.userData.prop) && Math.hypot(o.position.x - ox, o.position.z - oz) < 3.5) { o.position.x += dx; o.position.z += dz; } });
+                solids.forEach(b => { const cx = (b.minX + b.maxX) / 2, cz = (b.minZ + b.maxZ) / 2; if(b.maxX - b.minX < 3 && Math.hypot(cx - ox, cz - oz) < 3.5) { b.minX += dx; b.maxX += dx; b.minZ += dz; b.maxZ += dz; } });
+                t.position.x = nx; t.position.z = nz;
+                // A home behind, and neighbours gathered round
+                const id = `${currentChapter.toLowerCase()}-section-house-${i}`;
+                if(!pointInSolids(nx, nz - 15, 8)) { createSpanishHome(nx, nz - 15, id); createNPC(-2, 0, -2, 0x6a4a2a, true, id); }
+                for(let k = 0; k < 5; k++) {
+                    const a = Math.PI * (0.15 + 0.7 * k / 4) + Math.PI, s = [nx + Math.cos(a) * 4.2, nz + Math.sin(a) * 3.4 - 1];
+                    const n = createNPC(s[0], 0, s[1], [0x6a4a2a, 0x2c3e50, 0x7a3a3a, 0x3a5a3a, 0x8a6a3a][k], false, null, {speaker: 'Neighbours'});
+                    if(n) n.rotation.y = Math.atan2(nx - s[0], nz - s[1]);
+                }
+            });
+        }
+        function stageScenes() {
+            spreadSections();
+            let sermonNo = Math.max(0, Object.keys(CHAPTERS).indexOf(currentChapter)) * 3;
+            for(const t of interactables) sermonNo = addSermon(t, sermonNo);
+            for(const t of [...interactables]) {
+                const u = t.userData, zone = u.zone, D = u.dialogue || [];
+                const speakers = [...new Set(D.map(d => d.speaker))].filter(s => s && !PLAYER_SPEAKER.test(s) && !/Severed Head/.test(s));
+                // Everyone who speaks is really there
+                for(const name of speakers) {
+                    if(GROUP_SPEAKER.test(name)) {
+                        const have = npcsNear(zone, t.position.x, t.position.z, 9).length;
+                        const r = roleOf(name.replace(/s$/, '').replace(/^All /, ''));
+                        const groupColor = /Cardinal/.test(name) ? 0x8b0000 : /Bishop/.test(name) ? 0x9b59b6 : /Disciple|Brother|Clergy/.test(name) ? 0x111111 : /Jew/.test(name) ? 0x000080 : /Muslim/.test(name) ? 0x006400 : null;
+                        for(let k = have; k < 6; k++) {
+                            const spot = freeSpotAround(zone, t.position.x, t.position.z, 3.2, 5.5, k * 0.6);
+                            if(!spot) break;
+                            const n = createNPC(spot[0], 0, spot[1], groupColor || [0x6a4a2a, 0x2c3e50, 0x7a3a3a, 0x3a5a3a][k % 4], zone !== 'outdoor', zone !== 'outdoor' ? zone : null, {speaker: name, sex: r.sex});
+                            if(n) n.rotation.y = Math.atan2(t.position.x - spot[0], t.position.z - spot[1]);
+                        }
+                        continue;
+                    }
+                    if(npcs.some(n => n.userData.speaker === name && n.userData.zone === zone && Math.hypot(n.position.x - t.position.x, n.position.z - t.position.z) < 8)) continue;
+                    const r = roleOf(name);
+                    const cand = npcsNear(zone, t.position.x, t.position.z, 4.5).filter(n => !n.userData.speaker && !(r.heavenly) &&
+                        (SPECIAL_COLORS.includes(r.color) ? n.userData.color === r.color : !SPECIAL_COLORS.includes(n.userData.color) || n.userData.color === 0x000000) &&
+                        (!r.sex || n.userData.spec.sex === r.sex) && (!r.child || n.scale.y < 0.8))
+                        .sort((a, b) => Math.hypot(a.position.x - t.position.x, a.position.z - t.position.z) - Math.hypot(b.position.x - t.position.x, b.position.z - t.position.z));
+                    if(cand.length) cand[0].userData.speaker = name; else spawnFor(name, zone, t.position.x, t.position.z);
+                }
+                if(u.miracle) continue;
+                // Show the miracle itself
+                const L = u.label || '', subject = n => npcs.find(m => m.userData.speaker === n && m.userData.zone === zone);
+                const who = re => { const s = speakers.find(n => re.test(n)); return (s && subject(s)) || npcsNear(zone, t.position.x, t.position.z, 4).filter(n => !n.userData.still)[0]; };
+                const cmd = Math.max(0, D.findIndex(d => PLAYER_SPEAKER.test(d.speaker) && d.speaker !== 'Narrator' && /arise|rise|walk|see|hear|speak|name|heal|opened|stand|live|eat|wake/i.test(d.text)));
+                const at = i => D[Math.min(i, D.length - 1)];
+                let act = null;
+                if(/blind/i.test(L)) { const n = who(/Blind/); if(n) { addBlindfold(n); act = () => restoreSight(n); } }
+                else if(/deaf/i.test(L)) { const n = who(/Deaf/); if(n) act = () => openEars(n); }
+                else if(/cripple|lame|walk/i.test(L)) { const n = who(/Cripp|Lame|Child|Woman|Man/); if(n) { if(!n.userData.crutch) addCrutch(n); act = () => healLame(n); } }
+                else if(/dead|revive|raise/i.test(L) && zone === 'outdoor') { const n = who(/Dead|Girl|Child|Boy/); if(n && !n.userData.still) { createBier(n.position.x + 0.6, n.position.z - 0.4); n.position.x += 0.6; n.position.z += 0.4; layDown(n, 0.7); act = () => raiseUp(n); } }
+                else if(/minister|comfort|last rites|dying/i.test(L) && zone === 'outdoor') { const n = who(/Dying|Woman|Man|Priest/); if(n && !n.userData.still) { addMat(n); act = () => peaceLight(n); } }
+                else if(/sick/i.test(L) && zone === 'outdoor' && u.type !== 'sick') { const n = who(/Sick/); if(n && !n.userData.still) { addMat(n); act = () => raiseUp(n); } }
+                else if(/mute|dumb/i.test(L)) { const n = who(/Mute/); if(n) act = () => sayAbove(n, 'Glory be to God!', 5); }
+                else if(/Preach in (Greek|German|Hungarian|Sardinian)/.test(L) || /Arabic|Hebrew/.test(L)) { const lang = (L.match(/Greek|German|Hungarian|Sardinian|Arabic|Hebrew/) || [])[0]; act = () => crowdResponds(zone, t.position.x, t.position.z, TONGUE_WORDS[lang]); at(D.length - 1).act = act; act = null; }
+                else if(/preach|convert/.test(u.type) || /Preach|Sermon/.test(L)) { at(D.length - 1).act = () => crowdResponds(zone, t.position.x, t.position.z, ['Lord, have mercy!', 'I repent!', 'God be praised!']); }
+                if(act) at(cmd).act = act;
+            }
+        }
+        // Nameplate over whoever is speaking
+        let namePlate = null, namePlateText = '';
+        function showNamePlate(npc, name) {
+            if(!npc) { if(namePlate) namePlate.visible = false; return; }
+            if(!namePlate || namePlateText !== name) {
+                if(namePlate && namePlate.parent) namePlate.parent.remove(namePlate);
+                namePlate = textSprite(name, '#f0d978'); namePlateText = name;
+            }
+            const root = zoneRoot(npc.userData.zone);
+            if(namePlate.parent !== root) root.add(namePlate);
+            namePlate.visible = true;
+            namePlate.position.set(npc.position.x, npc.position.y + 2.45 * npc.scale.y + 0.25, npc.position.z);
         }
 
         // ---------- Completion: a rising light column with spiralling particles ----------
@@ -3635,33 +3984,41 @@
             updateRadar();
         }
 
-        function loadSeveredHeadChapter() {
+        function loadWaterChapter() {
             createGround();
-            for(let i = 0; i < 25; i++) createTree(-55 + i * 5, 0, -45);
-            
-            // Crowd gathered
-            for(let i = 0; i < 20; i++) {
-                createNPC(-15 + Math.random() * 30, 0, -15 + Math.random() * 10, 0x2c3e50);
-            }
-
-            // The severed head
-            createInteractable(-5, 0.5, -10, 'examine', 'Examine the Severed Head', [
-                {speaker: "Man", text: "Father Vincent, this is the head of a criminal. Can you make it speak?"},
-                {speaker: "Vincent", text: "Through Christ's power, all things are possible."}
-            ]);
-
-            // Command the head to speak
-            createInteractable(0, 0.5, -12, 'command', 'Command Head to Speak', [
-                {speaker: "Vincent", text: "In the name of Jesus Christ, I command you to speak! Are you saved or damned?"},
-                {speaker: "Severed Head", text: "By God's mercy... I am saved... I repented before death..."}
-            ], 'heal', 100);
-
-            // Witness testimony
-            createInteractable(5, 0.5, -10, 'witness', 'Record the Miracle', [
-                {speaker: "Witness", text: "The head spoke! I saw it with my own eyes! This is God's power!"},
-                {speaker: "Crowd", text: "Saint Vincent works miracles! God be praised!"}
-            ], 'preach', 50);
-            
+            createChurch(-20, 0, -42, 'convent-church');
+            createSpanishHome(16, -30, 'quarrel-home-house');
+            for(let i = 0; i < 12; i++) createTree(-55 + i * 10, 0, -58);
+            // The well of the convent
+            const stone = texMat(hearthTex(2, 1), {bumpScale: 0.04});
+            const well = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.2, 1.0, 18, 1, true), stone); well.position.set(-8, 0.5, -20); well.castShadow = true; addOutdoor(well);
+            const water = new THREE.Mesh(new THREE.CircleGeometry(1.05, 18), new THREE.MeshStandardMaterial({color: 0x1a3a48, roughness: 0.15, metalness: 0.3})); water.rotation.x = -Math.PI / 2; water.position.set(-8, 0.62, -20); addOutdoor(water);
+            addSolid(-8, -20, 2.6, 2.6, 1.2);
+            const wife = createNPC(-5, 0, -16, 0x7a3a5a, false, null, {sex: 'f', speaker: 'Wife'});
+            const husband = createNPC(15, 0, -22.5, 0x5a4a2a, false, null, {sex: 'm', speaker: 'Husband'});
+            for(let i = 0; i < 6; i++) createNPC(6 + (i % 3) * 2, 0, -14 + Math.floor(i / 3) * 2, [0x6a4a2a, 0x2c3e50, 0x7a3a3a][i % 3], false, null, {speaker: 'Neighbours'});
+            createInteractable(-5, 0.5, -13.5, 'counsel', 'Hear the Quarrelling Wife', [
+                {speaker: "Wife", text: "Father, my husband and I quarrel every day. When he comes home tired and angry, I answer him back, and then it is war."},
+                {speaker: "Vincent", text: "I have a remedy. Wait while I draw it from the well."}
+            ], 'heal', 20);
+            const jarTask = createInteractable(-8, 0.5, -17, 'give', 'Draw the Water and Give Her the Jar', [
+                {speaker: "Vincent", text: "Take this water from our convent well. When your husband comes home, put a mouthful in your mouth and keep it there. Do not swallow it, and do not spit it out, until he is calm."},
+                {speaker: "Wife", text: "Only water, Father? I will do exactly as you say."},
+                {speaker: "Narrator", text: "This is a popular story told about the saint.", src: SRC.LEGEND}
+            ], 'heal', 30);
+            jarTask.userData.miracle = () => {
+                const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.16, 0.34, 10), new THREE.MeshStandardMaterial({color: 0xb5592e, roughness: 0.8}));
+                jar.position.set(0.3, 1.0, 0.25); jar.userData.anim = true; if(wife) wife.add(jar);
+            };
+            createInteractable(14, 0.5, -19.5, 'witness', 'Watch the Husband Come Home', [
+                {speaker: "Husband", text: "Woman! Supper late again? And the fire out? What have you been doing all day?"},
+                {speaker: "Wife", text: "..."},
+                {speaker: "Husband", text: "...Well? Nothing to say? ...Hm. Then I suppose it is not so bad. Come, let us eat together in peace."},
+                {speaker: "Neighbours", text: "No shouting from that house tonight! The water of Saint Vincent works!"},
+                {speaker: "Vincent", text: "It was not the water, daughter. It was your silence. Let the meek answer turn away wrath."}
+            ], 'heal', 60).userData.miracle = () => {
+                if(wife && husband) { wife.position.set(13.2, 0, -21.5); wife.rotation.y = Math.PI * 0.6; husband.rotation.y = -Math.PI * 0.4; }
+            };
             updateRadar();
         }
 
@@ -3672,6 +4029,14 @@
                 {name: "Hungry Hamlet", x: -20, z: -15}, {name: "Shepherds' Fold", x: -10, z: -20},
                 {name: "Mill Village", x: 0, z: -18}, {name: "River Borough", x: 10, z: -22}, {name: "Hill Village", x: 20, z: -17}
             ];
+            // John Soler, the crippled boy (Butler)
+            const soler = createNPC(32, 0, -8, 0x6a4a2a, false, null, {sex: 'm', child: true, speaker: 'John Soler'}); if(soler) addCrutch(soler);
+            createNPC(30, 0, -7, 0x5a3a2a, false, null, {sex: 'm', speaker: 'Physician'});
+            createInteractable(32, 1, -6, 'heal', 'Heal the Crippled Boy John Soler', [
+                {speaker: "Physician", text: "We have done all we can, Father. The boy will never walk."},
+                {speaker: "Vincent", text: "John, in the name of Jesus Christ, rise and walk."},
+                {speaker: "Narrator", text: "During this time, preaching in Catalonia, among other miracles he restored to the use of his limbs John Soler, a crippled boy, judged by the physicians incurable, who afterwards became a very eminent man and Bishop of Barcelona.", src: SRC.BUTLER}
+            ], 'heal', 100).userData.miracle = () => healLame(soler);
             villages.forEach((village, i) => {
                 for(let j = 0; j < 5; j++) createNPC(village.x + (Math.random() - 0.5) * 6, 0, village.z - 2 + (Math.random() - 0.5) * 3, 0x654321);
                 const dlg = [
@@ -3680,8 +4045,39 @@
                     {speaker: "Villagers", text: "The baskets fill! There is bread for everyone!"}
                 ];
                 if(i === 0) dlg.push({speaker: "Narrator", text: "He then laboured in the kingdom of Arragon, and again in Catalonia, especially in the diocese of Gironne and Vich; in a borough of the latter he renewed the miracle of the multiplication of loaves, related at length in his life.", src: SRC.BUTLER});
-                createInteractable(village.x, 0.5, village.z, 'multiply', `Feed ${village.name}`, dlg, 'heal', 80).userData.miracle = () => multiplyLoaves(village.x, village.z);
+                createInteractable(village.x, 0.5, village.z, 'multiply', `Feed ${village.name}`, dlg, 'heal', 80).userData.miracle = t => multiplyLoaves(t.position.x, t.position.z);
             });
+            updateRadar();
+        }
+
+        function loadCaspeChapter() {
+            createGround();
+            createHall(0, -34, 40, 18, 30, 0xb8a27a, 'caspe-castle', {frameColor: 0x654321});
+            createChurch(-34, 0, -12, 'caspe-church');
+            // The nine judges deliberate inside
+            const judges = [['Boniface Ferrer', 0xffffff], ['Archbishop of Tarragona', 0x9b59b6], ['Bishop of Huesca', 0x9b59b6], ['Judge of Aragon', 0x2a2a4a], ['Jurist of Catalonia', 0x3a2a1a], ['Jurist of Valencia', 0x4a2a2a], ['Lord of Catalonia', 0x5a2a5a], ['Knight of Aragon', 0x2a3a5a]];
+            judges.forEach(([name, col], i) => {
+                const spec = name === 'Boniface Ferrer' ? {upper: 0xf4f2ec, lower: {type: 'robe', color: 0xf4f2ec}, sleeve: 0xf4f2ec, hairStyle: 'tonsure', beard: 0, head: null, chaperon: null} : null;
+                createNPC(-9 + (i % 4) * 6, 0, -6 - Math.floor(i / 4) * 5, col, true, 'caspe-castle', {sex: 'm', speaker: name, spec});
+            });
+            createInteractable(-3, 0.5, -3, 'deliberate', 'Deliberate with the Nine Judges', [
+                {speaker: "Archbishop of Tarragona", text: "Five claimants seek the crown of Aragon. We must choose by law and conscience, not by fear."},
+                {speaker: "Boniface Ferrer", text: "Brother, you have prayed over this. Which claim is most just?"},
+                {speaker: "Vincent", text: "I have weighed the claims. Ferdinand of Antequera is the nearest in blood to King Martin, and the most fit to keep the peace."}
+            ], 'preach', 60, true, 'caspe-castle');
+            createInteractable(4, 0.5, -9, 'vote', 'Cast the First Vote', [
+                {speaker: "Vincent", text: "I, Vincent Ferrer, give my vote for Ferdinand, Infante of Castile."},
+                {speaker: "Narrator", text: "Vincent voted first. Six of the nine judges, with at least one from each kingdom, chose Ferdinand."}
+            ], 'preach', 80, true, 'caspe-castle');
+            // The proclamation outside the church
+            const platform = new THREE.Mesh(new THREE.BoxGeometry(5, 1.2, 3), texMat(woodTex(1, 1), {color: 0x6a4428})); platform.position.set(-30, 0.6, 8); platform.castShadow = true; addOutdoor(platform);
+            addSolid(-30, 8, 5, 3, 1.2);
+            for(let i = 0; i < 30; i++) createNPC(-39 + (i % 10) * 1.8, 0, 14 + Math.floor(i / 10) * 2.2, [0x6a4a2a, 0x2c3e50, 0x7a3a3a, 0x3a5a3a, 0x8a6a3a][i % 5], false, null, {speaker: 'Crowd'});
+            createInteractable(-26, 0.5, 11, 'proclaim', 'Proclaim the Verdict to the People', [
+                {speaker: "Vincent", text: "Hear the sentence of the nine judges: the true heir of the Crown of Aragon is Ferdinand of Castile!"},
+                {speaker: "Crowd", text: "Long live King Ferdinand!"},
+                {speaker: "Narrator", text: "Vincent announced the verdict on 28 June 1412 and preached to the people on the text 'Let us rejoice and be glad'."}
+            ], 'preach', 150);
             updateRadar();
         }
 
@@ -3689,13 +4085,6 @@
             createGround();
             createChurch(-15, 0, -40, 'lame-church');
             for(let i = 0; i < 18; i++) createTree(-50 + i * 6, 0, -45);
-            // John Soler, the crippled boy (Butler)
-            const soler = createNPC(-14, 0, -10, 0x6a4a2a); if(soler) { soler.scale.setScalar(0.75); addCrutch(soler); }
-            createInteractable(-14, 1, -8, 'heal', 'Heal the Crippled Boy John Soler', [
-                {speaker: "Physician", text: "We have done all we can, Father. The boy will never walk."},
-                {speaker: "Vincent", text: "John, in the name of Jesus Christ, rise and walk."},
-                {speaker: "Narrator", text: "During this time, preaching in Catalonia, among other miracles he restored to the use of his limbs John Soler, a crippled boy, judged by the physicians incurable, who afterwards became a very eminent man and Bishop of Barcelona.", src: SRC.BUTLER}
-            ], 'heal', 100).userData.miracle = () => healLame(soler);
             // The man bed-ridden eighteen years, carried out on his bed before the crowd (Butler)
             createBier(0, -14);
             const bedrid = createNPC(0, 0, -13.2, 0x8b4513); if(bedrid) layDown(bedrid, 0.7);
@@ -3736,8 +4125,8 @@
             ], null, 0, true, 'council-hall');
 
             // INDOOR: Meet with cardinals (INSIDE)
-            for(let i = 0; i < 8; i++) createNPC(-14 + i * 4, 0, -5, 0x8b0000, true, 'council-hall');
-            createInteractable(0, 0.5, -3, 'meet', 'Meet Cardinals', [
+            for(let i = 0; i < 8; i++) createNPC(-14 + i * 4, 0, -5, [0x5a2a5a, 0x2a3a5a, 0x4a2a2a][i % 3], true, 'council-hall', {sex: 'm', speaker: 'Royal Councillors'});
+            createInteractable(0, 0.5, -3, 'meet', "Meet the King's Councillors", [
                 {speaker: "Royal Councillors", text: "Master Vincent, King Ferdinand presses for an end to the schism. Benedict refuses to resign. What shall we do?"},
                 {speaker: "Vincent", text: "For the good of the Church, we must seek unity, even if it means pain."}
             ], 'preach', 50, true, 'council-hall');
@@ -4302,8 +4691,9 @@
             DOMINICAN: loadDominicanChapter,
             ALLEGIANCE: loadAllegianceChapter,
             TONGUES: loadTonguesChapter,
-            SEVERED_HEAD: loadSeveredHeadChapter,
+            WATER: loadWaterChapter,
             MULTIPLICATION: loadMultiplicationChapter,
+            CASPE: loadCaspeChapter,
             LAME_WALK: loadLameWalkChapter,
             CONSTANCE: loadConstanceChapter,
             MARTIN: loadMartinChapter,
@@ -4352,7 +4742,14 @@
             near.sort((a, b) => a.userData.dist - b.userData.dist);
             const rigged = new Set(near.slice(0, MAX_RIGS));
             let talker = null;
-            if(dialogueOpen && speaker !== playAs && near.length) talker = near[0];
+            const isPlayerLine = !speaker || speaker === playAs || /^(Vincent|Young Vincent|You \(|Narrator)/.test(speaker);
+            if(dialogueOpen && !isPlayerLine) {
+                let best = 1e9;
+                for(const n of npcs) if(n.userData.zone === zone && n.userData.speaker === speaker) { const d = Math.hypot(p.x - n.position.x, p.z - n.position.z); if(d < best && d < 30) { best = d; talker = n; } }
+                if(!talker && near.length) talker = near[0];
+                if(talker && !rigged.has(talker) && talker.userData.dist < 30) rigged.add(talker);
+            }
+            showNamePlate(talker, speaker);
             for(const npc of npcs) {
                 const u = npc.userData;
                 if(!u.far) continue;
@@ -4372,7 +4769,9 @@
                 u.talk = (u.talk || 0) + (((npc === talker) ? 1 : 0) - (u.talk || 0)) * Math.min(1, dt * 4);
                 const gesture = Math.pow(Math.max(0, Math.sin(t * 0.37 + u.phase)), 12) * (1 - u.talk);
                 npc.rotation.z = Math.sin(t * 0.5 + u.phase) * 0.012;           // weight shifting from foot to foot
-                animateRig(u.rig, {walk: 0, t: t + u.phase, dt, look, talk: u.talk, gesture});
+                const pray = (u.prayUntil || 0) > performance.now() ? 1 : 0;
+                u.prayW = (u.prayW || 0) + (pray - (u.prayW || 0)) * Math.min(1, dt * 3);
+                animateRig(u.rig, {walk: 0, t: t + u.phase, dt, look: look * (1 - u.prayW), talk: u.talk, gesture: gesture * (1 - u.prayW), pray: u.prayW});
             }
         }
 
@@ -4387,7 +4786,6 @@
                     ud.angle += (ud.target - ud.angle) * Math.min(1, dt * 6);
                     ud.hinge.rotation.y = ud.angle;
                 }
-                ud.beacon.position.y = ud.beaconBaseY + Math.sin(now * 0.003) * 0.3;
                 ud.beacon.material.emissiveIntensity = 1.6 + Math.sin(now * 0.005) * 0.8;
             }
 
@@ -4432,6 +4830,7 @@
                     if(!collides(p.x + mx / STEPS, p.z)) p.x += mx / STEPS;
                     if(!collides(p.x, p.z + mz / STEPS)) p.z += mz / STEPS;
                 }
+                resolvePeople(p, activeZone());
                 const targetRot = Math.atan2(mx, mz);
                 let diff = targetRot - playerModel.rotation.y;
                 diff = Math.atan2(Math.sin(diff), Math.cos(diff));
@@ -4510,8 +4909,10 @@
             // ---- UI ----
             const nearest = findNearestInteractable();
             const dialogueOpen = dialogueQueue.length > 0;
-            setShown('interact-button', !!nearest && !dialogueOpen);
+            const friend = nearest ? null : nearestTalker();
+            setShown('interact-button', (!!nearest || !!friend) && !dialogueOpen);
             if(nearest) setText('interact-button', '✋ ' + nearest.userData.label);
+            else if(friend) setText('interact-button', '💬 Talk to ' + friend.userData.talk.name);
 
             if(nearestDoor) {
                 const ud = nearestDoor.userData;
