@@ -39,7 +39,7 @@
         #task-progress { color: #ffd700; font-weight: bold; margin-top: 4px; font-size: 12px; }
         .miracle-effect { position: fixed; top: 42%; left: 50%; transform: translate(-50%, -50%); font-size: 34px; color: #ffd700; text-shadow: 0 0 15px #fff, 0 0 30px #ffd700; z-index: 250; pointer-events: none; animation: miraclePulse 2.5s ease-out forwards; font-weight: bold; white-space: nowrap; }
         @keyframes miraclePulse { 0% { opacity: 0; transform: translate(-50%, -50%) scale(0); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); } 100% { opacity: 0; transform: translate(-50%, -80%) scale(1); } }
-        #title-screen { position: fixed; inset: 0; background: linear-gradient(135deg, #1a1a2e 0%, #2d1b4e 50%, #4a2c6e 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 300; color: #d4af37; }
+        #title-screen { position: fixed; inset: 0; background: linear-gradient(to bottom, rgba(26,26,46,0.8) 0%, rgba(26,26,46,0.15) 30%, rgba(26,26,46,0) 50%, rgba(26,26,46,0.25) 70%, rgba(26,26,46,0.85) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 300; color: #d4af37; }
         #title-screen h1 { font-size: 32px; margin-bottom: 13px; text-shadow: 0 0 12px rgba(212,175,55,0.8), 2px 2px 4px rgba(0,0,0,0.9); text-align: center; }
         #title-screen h2 { font-size: 17px; margin-bottom: 20px; color: #f0e6d2; text-align: center; }
         #title-screen p { font-size: 13px; max-width: 85%; margin: 13px; line-height: 1.5; text-align: center; color: #f0e6d2; }
@@ -56,10 +56,38 @@
         @keyframes radarScan { to { transform: rotate(360deg); } }
         #fps-counter { position: fixed; top: 5px; right: 155px; background: rgba(0,0,0,0.7); color: #00ff00; padding: 3px 6px; border-radius: 3px; font-family: monospace; font-size: 11px; z-index: 100; }
         @media (max-width: 768px), (pointer: coarse) { #mobile-joystick { display: block; } #controls { display: none; } #fps-counter { display: none; } }
+        body.cine #action-col, body.cine #mobile-joystick, body.cine #mini-radar, body.cine #controls { display: none !important; }
+        body.cine::before, body.cine::after { content: ''; position: fixed; left: 0; right: 0; height: 11vh; background: #000; z-index: 240; }
+        body.cine::before { top: 0; } body.cine::after { bottom: 0; }
+        #cine-caption { position: fixed; left: 6%; right: 6%; bottom: 13vh; text-align: center; color: #f6ecd2; font: italic 18px Georgia, serif; text-shadow: 0 2px 6px #000, 0 0 2px #000; z-index: 245; opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+        body.titling #hud, body.titling #mission-objective, body.titling #mini-radar, body.titling #mobile-joystick, body.titling #action-col, body.titling #controls, body.titling #fps-counter, body.cine #hud, body.cine #mission-objective { display: none !important; }
+        #title-screen { justify-content: flex-start !important; padding: 6vh 0 7vh; box-sizing: border-box; }
+        #title-screen #start-button { margin-top: auto; }
+        body.challenging #action-col, body.challenging #mobile-joystick, body.challenging #dialogue-box { display: none !important; }
+        #challenge { display: none; position: fixed; left: 50%; bottom: 3vh; transform: translateX(-50%); width: min(460px, 94vw); z-index: 260; background: rgba(22,16,36,0.95); border: 3px solid #d4af37; border-radius: 12px; padding: 12px 14px 14px; color: #f0e6d2; font-family: Georgia, serif; box-shadow: 0 8px 30px rgba(0,0,0,0.7); }
+        #ch-title { color: #f0d978; font-weight: bold; font-size: 18px; text-align: center; }
+        #ch-step { color: #b9a0ff; font-size: 12px; text-align: center; }
+        #ch-hint { font-size: 13px; text-align: center; margin: 4px 0 10px; }
+        #ch-close { position: absolute; right: 8px; top: 4px; background: none; border: none; color: #b8a88a; font-size: 20px; cursor: pointer; }
+        .ch-opt { display: block; width: 100%; text-align: left; margin: 7px 0; padding: 10px 12px; border-radius: 8px; border: 2px solid #6a5a3a; background: #2a2140; color: #f6ecd2; font: 15px Georgia, serif; cursor: pointer; }
+        .ch-opt.right { border-color: #6ad46a; background: #1e3a24; } .ch-opt.wrong { border-color: #c04040; background: #3a1e1e; opacity: 0.6; }
+        .ch-ring-wrap { position: relative; height: 150px; }
+        .ch-target, .ch-ring { position: absolute; left: 50%; top: 50%; width: 70px; height: 70px; border-radius: 50%; transform: translate(-50%,-50%); }
+        .ch-target { border: 5px solid #d4af37; box-shadow: 0 0 18px #d4af37; }
+        .ch-ring { border: 4px solid rgba(255,245,210,0.9); }
+        .ch-ring.hit { border-color: #6ad46a; }
+        .ch-count { text-align: center; font-weight: bold; color: #f0d978; margin: 4px 0; }
+        .ch-big { display: block; width: 100%; padding: 14px; font: bold 18px Georgia, serif; border-radius: 10px; border: 3px solid #d4af37; background: linear-gradient(135deg,#d4af37,#f0d978); color: #1a1a2e; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+        .ch-cross { position: relative; height: 220px; margin: 0 auto; width: 240px; background: radial-gradient(ellipse at 50% 45%, rgba(212,175,55,0.15), rgba(0,0,0,0) 70%); }
+        .ch-dot { position: absolute; transform: translate(-50%,-50%); padding: 9px 10px; border-radius: 22px; border: 2px solid #6a5a3a; background: #2a2140; color: #f0e6d2; font: 13px Georgia, serif; cursor: pointer; }
+        .ch-dot.next { border-color: #f0d978; box-shadow: 0 0 14px #f0d978; } .ch-dot.done { background: #d4af37; color: #1a1a2e; }
+        .ch-bar { height: 22px; border-radius: 11px; background: #2a2a3a; overflow: hidden; margin: 6px 0 12px; border: 2px solid #6a5a3a; }
+        .ch-fill { height: 100%; width: 0; background: linear-gradient(90deg,#fff2c0,#d4af37); }
+        #sprint-button.on { background: linear-gradient(135deg,#d4af37,#f0d978) !important; color: #1a1a2e !important; }
         #dialogue-text { white-space: pre-line; max-height: 42vh; overflow-y: auto; }
     </style>
 </head>
-<body>
+<body class="titling">
     <div id="title-screen">
         <h1>✝️ SAINT VINCENT FERRER ✝️</h1>
         <h2>The Ultimate Life Journey</h2>
@@ -71,6 +99,8 @@
         <button id="start-button">Begin Sacred Journey</button>
         <div><button id="quality-button" style="margin-top:12px;background:rgba(0,0,0,0.45);color:#f0d978;border:1px solid #d4af37;padding:7px 16px;border-radius:5px;font-size:13px;cursor:pointer">Graphics: High</button></div>
     </div>
+    <div id="cine-caption"></div>
+    <div id="challenge"><button id="ch-close" title="Step back">✕</button><div id="ch-title"></div><div id="ch-step"></div><div id="ch-hint"></div><div id="ch-body"></div></div>
     <div id="chapter-title"></div>
     <div id="fps-counter">FPS: 60</div>
     <div id="hud">
@@ -84,6 +114,7 @@
         <div id="objective-title">⚔️ Current Mission</div>
         <div id="objective-text">Wait for instructions...</div>
         <div id="task-progress">0 / 0 Tasks</div>
+        <div id="pace-row" style="font-size:12px;color:#f0e6d2;margin-top:3px;"><span id="chapter-timer">⏱ 0:00</span> · <span id="waypoint-dist"></span> <span id="streak-label" style="color:#ff9a3a;font-weight:bold;"></span></div>
     </div>
     <div id="dialogue-box">
         <div id="dialogue-speaker"></div>
@@ -91,13 +122,20 @@
         <div id="dialogue-src"></div>
         <button id="dialogue-continue">Continue →</button>
     </div>
-    <div id="controls"><strong>WASD/Arrows:</strong> Move · <strong>Drag mouse / Q,R:</strong> Camera<br><strong>E:</strong> Talk / Act · <strong>F:</strong> Open / Enter door · <strong>C:</strong> Close door · <strong>Space:</strong> Continue</div>
+    <div id="controls"><strong>WASD/Arrows:</strong> Move · <strong>Drag mouse / Q,R:</strong> Camera<br><strong>E:</strong> Talk / Act · <strong>Shift:</strong> Run · <strong>G:</strong> Rosary / Prayer · <strong>F:</strong> Open / Enter door · <strong>C:</strong> Close door · <strong>Space:</strong> Continue</div>
     <div id="mobile-joystick"><div class="joystick-base"></div><div class="joystick-stick"></div></div>
     <div id="action-col">
         <button id="interact-button" class="act-btn">✋ Act</button>
+        <button id="action-button" class="act-btn" style="background:linear-gradient(135deg,#6a1b2a,#a8323e);color:#fff3dc;">📿 Throw Rosary</button>
         <button id="door-button" class="act-btn">🚪 Open Door</button>
+        <button id="sprint-button" class="act-btn" style="display:block;background:rgba(26,20,40,0.85);color:#f0d978;padding:8px 14px;">🏃 Run</button>
         <button id="close-door-button" class="act-btn">🚪 Close Door</button>
     </div>
+    <div id="faith-bar" style="display:none;position:fixed;top:calc(env(safe-area-inset-top) + 200px);left:50%;transform:translateX(-50%);width:min(320px,70vw);z-index:205;background:rgba(26,20,40,0.85);border:2px solid #d4af37;border-radius:8px;padding:6px 10px;color:#f0e6d2;font:bold 13px Georgia,serif;">
+        ✝ Faith<div style="height:10px;background:#3a2a2a;border-radius:5px;margin-top:3px;"><div id="faith-fill" style="height:100%;width:100%;background:linear-gradient(90deg,#d4af37,#fff2c0);border-radius:5px;"></div></div>
+        <div id="pray-row" style="display:none;margin-top:5px;">🙏 Prayer<div style="height:10px;background:#2a2a3a;border-radius:5px;margin-top:3px;"><div id="pray-fill" style="height:100%;width:0%;background:linear-gradient(90deg,#4a9eff,#cfe6ff);border-radius:5px;"></div></div></div>
+    </div>
+    <div id="hurt-flash" style="position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, rgba(120,0,0,0) 40%, rgba(150,0,0,0.85) 100%);opacity:0;z-index:150;"></div>
     <button id="next-chapter-button">Continue to Next Chapter →</button>
     <div id="mini-radar"><div class="radar-scan"></div><div class="radar-player"></div></div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -221,12 +259,14 @@
                 intro: "Butler records that in a borough of the diocese of Vich he renewed the miracle of the multiplication of loaves. While preaching in Catalonia he also healed John Soler, a crippled boy the physicians judged incurable, who later became Bishop of Barcelona."},
             SYNAGOGUE: {name: "Preaching in Toledo", year: 1411, location: "Toledo, Spain", playAs: "Saint Vincent Ferrer", objective: "Preach in Hebrew to the scholars",
                 intro: "In Castile in 1411 and 1412 many Jews were baptized after his sermons, and the Toledo synagogue became a church. This happened amid harsh new laws against Jews, and historians still debate how freely many converted."},
-            RESURRECTION: {readings: [READ.RAISED], name: "The Dead Man of Salamanca", year: 1412, location: "Salamanca", playAs: "Saint Vincent Ferrer", objective: "Meet the bier and command the dead to arise",
-                intro: "At Salamanca in 1412, Butler records, Vincent met a murdered man carried on a bier and commanded him to arise before a great multitude. Popular tradition adds that the man testified that Vincent was the angel of the Judgment."},
+            RESURRECTION: {readings: [READ.RAISED], name: "The Dead Raised at Salamanca", year: 1412, location: "Salamanca", playAs: "Saint Vincent Ferrer", objective: "Preach, let the crowd send for the dead, raise him, and see the years that followed",
+                intro: "At Salamanca Vincent told the crowd that he was the angel St John saw in the Apocalypse. When some doubted, the old accounts say he sent men to bring whatever corpse was then being carried to the grave, and raised it before everyone. Butler records a murdered man raised from his bier at Salamanca. In one telling, the man raised was asked whether he wished to live or to die again; he chose to live, and lived many years afterward."},
             CASPE: {name: "The Compromise of Caspe", year: 1412, location: "Caspe, Aragon", playAs: "Saint Vincent Ferrer", objective: "Deliberate with the nine judges, cast your vote, and proclaim the verdict",
                 intro: "King Martin of Aragon died in 1410 with no heir. Nine judges, three from each of Aragon, Catalonia and Valencia, met at Caspe to choose the next king. Vincent and his brother Boniface Ferrer, prior of the Carthusians, were among them. Vincent voted first, for Ferdinand of Antequera, and on 28 June 1412 he announced the verdict from a platform outside the church, then preached to the crowd."},
             LAME_WALK: {readings: [READ.BEDRID, READ.DUMB], name: "The Lame Walk", year: 1413, location: "Kingdom of Valencia", playAs: "Saint Vincent Ferrer", objective: "Heal the bedridden man, the mute woman and the lame",
                 intro: "Butler names some of these healings: a man bed-ridden eighteen years, and a mute woman of Valencia. In each town the sick were carried out to meet him."},
+            DELIVERANCE: {name: "Freeing the Possessed", year: 1414, location: "Aragon", playAs: "Saint Vincent Ferrer", objective: "Free three possessed souls: the rosary (G), prayer, and the Hail Mary",
+                intro: "Popular accounts of Vincent's journeys say the possessed were often brought to him for deliverance. In this chapter they rage and strike at you. Use the red action button (G on a keyboard) when you are close: throw the rosary at the first, stay close and pray for the second, and pray the Hail Mary over the third. If your Faith runs out, Vincent kneels, prays and rises again."},
             CONSTANCE: {name: "Withdrawal at Perpignan", year: 1416, location: "Perpignan", playAs: "Saint Vincent Ferrer", objective: "Enter the hall and seek unity",
                 intro: "Benedict XIII refused to resign. On 6 January 1416 at Perpignan, Vincent announced that King Ferdinand had withdrawn his kingdoms from Benedict's obedience, a blow that helped end the schism."},
             MARTIN: {name: "Unity Restored", year: 1417, location: "Normandy, France", playAs: "Saint Vincent Ferrer", objective: "Enter the church: hear the news of unity",
@@ -246,7 +286,7 @@
         };
         // Keep the chapters in the order of his life
         (() => {
-            const order = ['WOMB_BARKING', 'WOMB_HEALING', 'BIRTH', 'CHILDHOOD', 'EDUCATION', 'DOMINICAN', 'PROFESSOR', 'MASON', 'PEDRO_LUNA', 'PLAGUE', 'VISION', 'FIRST_MISSION', 'ALLEGIANCE', 'BISHOPS', 'PREACHING', 'TONGUES', 'MOSQUE', 'WINGS', 'MULTIPLICATION', 'WATER', 'SYNAGOGUE', 'CHILD_REVIVAL', 'RESURRECTION', 'CASPE', 'LAME_WALK', 'CONSTANCE', 'MARTIN', 'FRANCE_TOUR', 'FINAL', 'DEATH', 'FUNERAL', 'INVESTIGATION', 'CANONIZATION'];
+            const order = ['WOMB_BARKING', 'WOMB_HEALING', 'BIRTH', 'CHILDHOOD', 'EDUCATION', 'DOMINICAN', 'PROFESSOR', 'MASON', 'PEDRO_LUNA', 'PLAGUE', 'VISION', 'FIRST_MISSION', 'ALLEGIANCE', 'BISHOPS', 'PREACHING', 'TONGUES', 'MOSQUE', 'WINGS', 'MULTIPLICATION', 'WATER', 'SYNAGOGUE', 'CHILD_REVIVAL', 'RESURRECTION', 'CASPE', 'LAME_WALK', 'DELIVERANCE', 'CONSTANCE', 'MARTIN', 'FRANCE_TOUR', 'FINAL', 'DEATH', 'FUNERAL', 'INVESTIGATION', 'CANONIZATION'];
             const copy = Object.assign({}, CHAPTERS);
             Object.keys(CHAPTERS).forEach(k => delete CHAPTERS[k]);
             order.forEach(k => { if(copy[k]) CHAPTERS[k] = copy[k]; });
@@ -302,19 +342,23 @@
             document.body.insertBefore(renderer.domElement, document.body.firstChild);
 
             clearScene();
+            try { buildTitleScene(); } catch(err) { console.warn('title scene', err); }
 
             $('start-button').addEventListener('click', startGame);
             setQuality(qualityName);
             $('quality-button').addEventListener('click', () => { const n = Object.keys(QUALITY_LEVELS); setQuality(n[(n.indexOf(qualityName) + 1) % n.length]); });
             $('dialogue-continue').addEventListener('click', advanceDialogue);
             $('interact-button').addEventListener('click', tryInteract);
+            $('ch-close').addEventListener('click', () => endChallenge(false));
+            $('action-button').addEventListener('click', () => { if(gameState === 'playing' && dialogueQueue.length === 0) doAction(); });
             $('next-chapter-button').addEventListener('click', nextChapter);
             $('door-button').addEventListener('click', doorPrimaryAction);
             $('close-door-button').addEventListener('click', closeNearestDoor);
             $('chapter-title').addEventListener('click', () => { if(gameState === 'playing') $('chapter-title').style.display = 'none'; });
 
             document.addEventListener('keydown', onKeyDown);
-            document.addEventListener('keyup', e => { keys[e.code] = false; });
+            document.addEventListener('keyup', e => { keys[e.code] = false; if(e.code === 'ShiftLeft' || e.code === 'ShiftRight') setSprint(false); });
+            $('sprint-button').addEventListener('click', () => setSprint(!sprinting));
             window.addEventListener('blur', () => { for(const k in keys) keys[k] = false; });
             window.addEventListener('resize', onResize);
 
@@ -336,7 +380,9 @@
             keys[e.code] = true;
             if(gameState !== 'playing') return;
             if(e.repeat) return;
+            if(e.code === 'ShiftLeft' || e.code === 'ShiftRight') setSprint(true);
             if(e.code === 'KeyE') tryInteract();
+            else if(e.code === 'KeyG') { if(dialogueQueue.length === 0) doAction(); }
             else if(e.code === 'KeyF') doorPrimaryAction();
             else if(e.code === 'KeyC') closeNearestDoor();
             else if(e.code === 'Space' || e.code === 'Enter') {
@@ -437,6 +483,8 @@
         // ---------- Flow ----------
         function startGame() {
             $('title-screen').style.display = 'none';
+            document.body.classList.remove('titling');
+            titleShow = null;
             gameState = 'playing';
             if(audioContext && audioContext.state === 'suspended') audioContext.resume();
             loadChapter('WOMB_BARKING');
@@ -524,7 +572,8 @@
 
         function clearScene() {
             skyDome = null; skyClouds = []; skyObjects = [];
-            effects.length = 0; miracleLock = false;
+            if(challenge) endChallenge(false);
+            effects.length = 0; miracleLock = false; cinema = null; document.body.classList.remove('cine'); possessed = []; prayChannel = null; faith = 100; chapterClock = null; streak = 0; lastTaskAt = 0; waypoint = null;
             [...scene.children].forEach(o => { disposeTree(o); scene.remove(o); });
             scene.background = new THREE.Color(0x87CEEB);
             scene.fog = new THREE.FogExp2(0x87CEEB, 0.006);
@@ -581,7 +630,10 @@
                 $('next-chapter-button').style.display = 'block';
                 const isLast = Object.keys(CHAPTERS).indexOf(currentChapter) === Object.keys(CHAPTERS).length - 1;
                 $('next-chapter-button').textContent = isLast ? 'Finish the Journey →' : 'Continue to Next Chapter →';
-                setTimeout(() => showMiracle('✨ CHAPTER COMPLETE! ✨'), 900);
+                const secs = chapterClock || 0, medal = medalFor(secs);
+                const bonus = medal.includes('Gold') ? 300 : medal.includes('Silver') ? 120 : 40;
+                setTimeout(() => { showMiracle(`✨ CHAPTER COMPLETE! ${medal} · ${fmtTime(secs)} ✨`); addConversions(bonus); }, 900);
+                $('next-chapter-button').textContent = `${medal} ${fmtTime(secs)} — ` + $('next-chapter-button').textContent;
                 playCompletionSound();
             }
         }
@@ -623,7 +675,7 @@
         function showDialogue(dlg) {
             if(!dlg) { $('dialogue-box').style.display = 'none'; return; }
             $('dialogue-speaker').textContent = dlg.speaker;
-            $('dialogue-text').textContent = dlg.text;
+            typeOut(dlg.text);
             $('dialogue-src').textContent = dlg.src ? '— ' + dlg.src : '';
             $('dialogue-src').style.display = dlg.src ? 'block' : 'none';
             $('dialogue-continue').textContent = dialogueQueue.length > 1 ? 'Continue →' : 'Close ✓';
@@ -632,7 +684,21 @@
             if(dlg.act && !dlg._acted) { dlg._acted = true; try { dlg.act(); } catch(err) { console.warn(err); } }
         }
 
+        let typing = null;
+        function typeOut(text) {
+            const el = $('dialogue-text');
+            if(typing) cancelAnimationFrame(typing.raf);
+            typing = {text, n: 0, last: performance.now()};
+            const step = now => {
+                typing.n = Math.min(text.length, typing.n + (now - typing.last) * 0.09); typing.last = now;
+                el.textContent = text.slice(0, Math.floor(typing.n));
+                if(typing.n < text.length) typing.raf = requestAnimationFrame(step); else typing = null;
+            };
+            el.textContent = '';
+            typing.raf = requestAnimationFrame(step);
+        }
         function advanceDialogue() {
+            if(typing) { cancelAnimationFrame(typing.raf); $('dialogue-text').textContent = typing.text; typing = null; return; }
             dialogueQueue.shift();
             showDialogue(dialogueQueue.length > 0 ? dialogueQueue[0] : null);
         }
@@ -662,6 +728,8 @@
         }
 
         function executeInteraction(obj) {
+            // Healing the sick and raising the dead must be won in prayer first
+            if(needsChallenge(obj.userData)) { if(!challenge) startChallenge(obj, () => { obj.userData.challengeDone = true; if(obj.parent) executeInteraction(obj); }); return; }
             obj.parent.remove(obj);
             disposeTree(obj);
             const idx = interactables.indexOf(obj);
@@ -677,6 +745,7 @@
             const colors = {heal: 0xffffff, preach: 0xffd700, convert: 0x4a9eff};
             createMiracleEffect(obj.position.x, obj.position.y, obj.position.z, colors[ud.effect] || 0xffe9a0);
             if(ud.souls > 0) addConversions(ud.souls);
+            onTaskDone(ud.souls || 0);
             updateTaskProgress();
             updateRadar();
         }
@@ -2368,15 +2437,25 @@
             // Friendly townsfolk who share Scripture when you talk to them
             {
                 const ci = Object.keys(CHAPTERS).indexOf(ch);
-                const names = ['Pilgrim', 'Kind Woman', 'Old Shepherd', 'Weaver', 'Fisherman', 'Baker', 'Young Mother', 'Farmer', 'Widow', 'Stonemason', 'Water Carrier', 'Shoemaker'];
-                const female = /Woman|Mother|Widow|Weaver|Water/;
+                // Sam's named friends come first, one per townsperson; after them, names are drawn at random
+                const NAMED = [['Tehani', 'f'], ['Michael', 'm'], ['Eleanor', 'f'], ['Jason', 'm'], ['Chidi', 'm'], ['Elliot', 'm'], ['Sean', 'm'], ['Yanell', 'f'], ['Andrea', 'f'], ['Neo', 'm'], ['Trinity', 'f']];
+                const POOL = {f: ['Maria', 'Isabel', 'Joana', 'Catalina', 'Elena', 'Lucia', 'Agnes', 'Margarita', 'Clara', 'Teresa', 'Beatriz', 'Ines', 'Sofia', 'Rosa', 'Marta', 'Juliana', 'Blanca', 'Leonor'],
+                              m: ['Pere', 'Jaume', 'Joan', 'Miquel', 'Tomas', 'Andreu', 'Bernat', 'Ramon', 'Guillem', 'Pau', 'Lluis', 'Esteve', 'Francesc', 'Domingo', 'Martin', 'Lucas', 'Diego', 'Arnau']};
+                const used = new Set();
+                const nameFor = g => {
+                    if(g < NAMED.length) return NAMED[g];
+                    const sex = rnd() < 0.5 ? 'f' : 'm';
+                    let nm; do { nm = POOL[sex][Math.floor(rnd() * POOL[sex].length)]; } while(used.has(nm));
+                    return [nm, sex];
+                };
                 for(let k = 0, made = 0; k < 200 && made < 4; k++) {
                     const a = rnd() * Math.PI * 2, r = 6 + rnd() * 24, x = Math.cos(a) * r, z = Math.sin(a) * r - 4;
                     if(!free(x, z, 1.2)) continue;
-                    const vi = (ci * 4 + made) % FRIEND_VERSES.length, name = names[(ci * 3 + made * 5) % names.length];
-                    const n = createNPC(x, 0, z, folk[(made + ci) % folk.length], false, null, {sex: female.test(name) ? 'f' : 'm', speaker: name});
+                    const vi = (ci * 4 + made) % FRIEND_VERSES.length, [name, sex] = nameFor(ci * 4 + made);
+                    const n = createNPC(x, 0, z, folk[(made + ci) % folk.length], false, null, {sex, speaker: name});
+                    used.add(name);
                     if(!n) continue;
-                    n.userData.talk = {name, text: FRIEND_VERSES[vi]};
+                    n.userData.friend = {name, text: FRIEND_VERSES[vi]};
                     const icon = textSprite('💬', '#ffffff', 'rgba(26,20,40,0.7)'); icon.scale.set(0.42, 0.42, 1); icon.position.set(0, 2.5, 0); icon.userData.anim = true;
                     icon.material.depthTest = true; n.add(icon); n.userData.talkIcon = icon;
                     made++;
@@ -3323,11 +3402,11 @@
             if(!playerModel) return null;
             const zone = activeZone(), p = playerModel.position;
             let best = 2.8, hit = null;
-            for(const n of npcs) if(n.userData.talk && n.userData.zone === zone) { const d = Math.hypot(n.position.x - p.x, n.position.z - p.z); if(d < best) { best = d; hit = n; } }
+            for(const n of npcs) if(n.userData.friend && n.userData.zone === zone) { const d = Math.hypot(n.position.x - p.x, n.position.z - p.z); if(d < best) { best = d; hit = n; } }
             return hit;
         }
         function talkTo(npc) {
-            const t = npc.userData.talk;
+            const t = npc.userData.friend;
             npc.rotation.y = Math.atan2(playerModel.position.x - npc.position.x, playerModel.position.z - npc.position.z);
             dialogueQueue = pageText(t.text).map(s => ({speaker: t.name, text: s}));
             showDialogue(dialogueQueue[0]);
@@ -3363,6 +3442,382 @@
             D.splice(vi >= 0 ? vi + 1 : 0, 0, ...pageText(SERMONS[n % SERMONS.length]).map(text => ({speaker: who, text})));
             t.userData.dialogue = D;
             return n + 1;
+        }
+
+        // ---------- Deliverance encounters: the possessed attack, and are freed by the rosary, by prayer, or by the Hail Mary ----------
+        const HAIL_MARY = ["Hail Mary, full of grace, the Lord is with thee.", "Blessed art thou amongst women, and blessed is the fruit of thy womb, Jesus.", "Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."];
+        let possessed = [], faith = 100, prayChannel = null, hurtFlash = 0;
+        function createPossessed(x, z, kind, name, sex) {
+            const n = createNPC(x, 0, z, 0x3a3430, false, null, {sex, speaker: name});
+            if(!n) return null;
+            // Dark aura, smoke and burning eyes
+            const aura = glowSprite(3.2, 0x200008); aura.material.blending = THREE.NormalBlending; aura.material.opacity = 0.75; aura.position.y = 1.1; n.add(aura);
+            const eyes = [];
+            for(const s of [-1, 1]) { const ey = glowSprite(0.22, 0xff2010); ey.position.set(s * 0.045, 1.74, 0.11); n.add(ey); eyes.push(ey); }
+            const smoke = [];
+            for(let i = 0; i < 8; i++) { const sm = glowSprite(0.9, 0x100004); sm.material.blending = THREE.NormalBlending; sm.material.opacity = 0.5; sm.userData.ph = i * 0.8; n.add(sm); smoke.push(sm); }
+            n.userData.possessed = {kind, name, state: 'idle', home: [x, z], aura, eyes, smoke, lunge: 0, cooldown: 1.5};
+            possessed.push(n);
+            return n;
+        }
+        function nearestPossessed(range) {
+            if(!playerModel || isIndoors) return null;
+            const p = playerModel.position; let best = range, hit = null;
+            for(const n of possessed) { const s = n.userData.possessed; if(s.state === 'freed' || s.state === 'leaving') continue; const d = Math.hypot(n.position.x - p.x, n.position.z - p.z); if(d < best) { best = d; hit = n; } }
+            return hit;
+        }
+        const ACTION_RANGE = {rosary: 11, pray: 7, hail: 7};
+        const ACTION_LABEL = {rosary: '📿 Throw Rosary', pray: '🙏 Pray for Deliverance', hail: '✝ Pray the Hail Mary'};
+        function actionTarget() {
+            const n = nearestPossessed(12);
+            if(!n) return null;
+            const k = n.userData.possessed.kind, d = Math.hypot(n.position.x - playerModel.position.x, n.position.z - playerModel.position.z);
+            return d < ACTION_RANGE[k] ? n : null;
+        }
+        // The demon leaves: black smoke pours out and dissolves, the person falls, then rises free
+        function freePerson(n, lines) {
+            const s = n.userData.possessed;
+            if(s.state === 'leaving' || s.state === 'freed') return;
+            s.state = 'leaving'; prayChannel = null;
+            const shade = glowSprite(3.5, 0x000000); shade.material.blending = THREE.NormalBlending; shade.material.opacity = 0.9;
+            shade.position.set(n.position.x, 1.3, n.position.z); addOutdoor(shade);
+            showMiracle('✝ The demon flees!');
+            runMiracle(2.4, t => {
+                shade.position.y = 1.3 + t * 9; shade.scale.setScalar(3.5 * (1 + t)); shade.material.opacity = 0.9 * (1 - t);
+                s.aura.material.opacity = 0.75 * (1 - t); s.eyes.forEach(ey => ey.material.opacity = 1 - t); s.smoke.forEach(sm => sm.material.opacity = 0.5 * (1 - t));
+            }, () => {
+                if(shade.parent) shade.parent.remove(shade);
+                [s.aura, ...s.eyes, ...s.smoke].forEach(o => n.remove(o));
+                layDown(n, 0.05);
+                setTimeout(() => { raiseUp(n); }, 900);
+                setTimeout(() => {
+                    s.state = 'freed';
+                    const t = createInteractable(n.position.x, 0.5, n.position.z, 'deliver', `Deliver ${s.name}`, lines, 'heal', 150);
+                    executeInteraction(t);
+                    sayAbove(n, 'I am free! Thanks be to God!', 5);
+                }, 4300);
+            });
+            s.state = 'leaving';
+        }
+        function throwRosary(n) {
+            const from = playerModel.position.clone(); from.y = 1.5;
+            const rosary = new THREE.Group();
+            const bead = new THREE.MeshStandardMaterial({color: 0xf4efe6, roughness: 0.4, emissive: 0x806040, emissiveIntensity: 0.3});
+            for(let i = 0; i < 14; i++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 5), bead); const a = i / 14 * Math.PI * 2; b.position.set(Math.cos(a) * 0.18, Math.sin(a) * 0.18, 0); rosary.add(b); }
+            const cross = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.16, 0.02), new THREE.MeshStandardMaterial({color: 0xd4af37, metalness: 0.7, roughness: 0.3})); cross.position.y = -0.28; rosary.add(cross);
+            const arm = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.03, 0.02), cross.material); arm.position.y = -0.25; rosary.add(arm);
+            rosary.add(glowSprite(0.8, 0xfff2c0));
+            rosary.position.copy(from); addOutdoor(rosary);
+            n.userData.possessed.state = 'struck';
+            runMiracle(0.7, t => {
+                const to = n.position; rosary.position.set(from.x + (to.x - from.x) * t, from.y + Math.sin(t * Math.PI) * 1.4 + (1.5 - from.y) * t, from.z + (to.z - from.z) * t);
+                rosary.rotation.y = t * 14; rosary.rotation.x = t * 6;
+            }, () => {
+                if(rosary.parent) rosary.parent.remove(rosary);
+                createMiracleEffect(n.position.x, 0, n.position.z, 0xfff2c0);
+                freePerson(n, [
+                    {speaker: "Vincent", text: "Begone, unclean spirit, in the name of Jesus Christ and of His holy Mother!"},
+                    {speaker: n.userData.possessed.name, text: "It is gone... the darkness is gone! The holy beads struck it and it fled screaming!"},
+                    {speaker: "Narrator", text: "Popular accounts of the saint's life tell of many possessed people brought to him and set free.", src: SRC.LEGEND}
+                ]);
+            });
+        }
+        function startPrayer(n) {
+            prayChannel = {npc: n, t: 0, need: 4.5};
+            showMiracle('🙏 Keep praying, stay near!');
+        }
+        function prayHailMary(n) {
+            const s = n.userData.possessed; s.state = 'calmed';
+            dialogueQueue = [
+                {speaker: "Vincent", text: HAIL_MARY[0]},
+                {speaker: "Vincent", text: HAIL_MARY[1]},
+                {speaker: "Vincent", text: HAIL_MARY[2], act: () => freePerson(n, [
+                    {speaker: s.name, text: "At the name of Mary it let go of me! I can breathe... I can pray again!"},
+                    {speaker: "Vincent", text: "Give thanks to God, and to His Mother. Go to confession, and sin no more."},
+                    {speaker: "Narrator", text: "Popular accounts of the saint's life tell of many possessed people brought to him and set free.", src: SRC.LEGEND}
+                ])}
+            ];
+            showDialogue(dialogueQueue[0]);
+        }
+        function doAction() {
+            const n = actionTarget(); if(!n) return;
+            const k = n.userData.possessed.kind;
+            if(k === 'rosary') throwRosary(n); else if(k === 'pray') startPrayer(n); else prayHailMary(n);
+        }
+        function updatePossessed(dt, now) {
+            const bar = $('faith-bar'), active = possessed.some(n => ['chase', 'idle', 'struck', 'calmed'].includes(n.userData.possessed.state) && Math.hypot(n.position.x - playerModel.position.x, n.position.z - playerModel.position.z) < 16);
+            if(bar) bar.style.display = (active && !isIndoors) ? 'block' : 'none';
+            if(hurtFlash > 0) { hurtFlash -= dt; $('hurt-flash').style.opacity = Math.max(0, hurtFlash) * 1.5; }
+            if(!possessed.length || isIndoors) return;
+            const p = playerModel.position, talking = dialogueQueue.length > 0;
+            for(const n of possessed) {
+                const s = n.userData.possessed, u = n.userData;
+                s.smoke.forEach((sm, i) => { const a = now * 0.0015 + sm.userData.ph; sm.position.set(Math.cos(a) * 0.5, 0.4 + ((now * 0.0006 + i * 0.25) % 2), Math.sin(a) * 0.5); });
+                if(s.state === 'freed' || s.state === 'leaving') { u.walk = 0; continue; }
+                const dx = p.x - n.position.x, dz = p.z - n.position.z, d = Math.hypot(dx, dz);
+                // Writhing, hunched, hovering a little off the ground
+                n.rotation.z = Math.sin(now * 0.02 + u.phase) * 0.06;
+                n.position.y = 0.08 + Math.abs(Math.sin(now * 0.004 + u.phase)) * 0.12;
+                if(s.state === 'struck' || s.state === 'calmed' || talking || miracleLock) { u.walk = 0; continue; }
+                if(d < 14) s.state = 'chase';
+                if(s.state !== 'chase') { u.walk = 0; continue; }
+                n.rotation.y = Math.atan2(dx, dz);
+                s.cooldown -= dt;
+                // Chase, stay near home, lunge when close
+                const homeD = Math.hypot(n.position.x - s.home[0], n.position.z - s.home[1]);
+                if(d > 1.3 && homeD < 12) {
+                    const sp = 2.6 * dt, nx = n.position.x + dx / d * sp, nz = n.position.z + dz / d * sp;
+                    if(!pointInSolids(nx, nz, 0.4)) { n.position.x = nx; n.position.z = nz; }
+                    u.walk = 1; u.cycle = (u.cycle || 0) + dt * 9;
+                } else u.walk = 0;
+                if(d < 1.9 && s.cooldown <= 0) {
+                    s.cooldown = 1.6;
+                    faith = Math.max(0, faith - 12); hurtFlash = 0.35; camShake = 0.35; thud();
+                    // Knock Vincent back
+                    for(let k = 0; k < 6; k++) { const kx = p.x + dx / d * 0.35, kz = p.z + dz / d * 0.35; if(!collides(kx, p.z)) p.x = kx; if(!collides(p.x, kz)) p.z = kz; }
+                    sayAbove(n, ['Leave us, friar!', 'He is ours!', 'Do not torment us!', 'Go away!'][Math.floor(Math.random() * 4)], 1.6);
+                    if(faith <= 0) { faith = 100; showMiracle('🙏 Vincent kneels, prays, and rises strengthened'); prayChannel = null; }
+                }
+            }
+            // Praying for deliverance: stay close while the prayer rises
+            if(prayChannel) {
+                const n = prayChannel.npc, d = Math.hypot(n.position.x - p.x, n.position.z - p.z);
+                if(d > 8) { prayChannel = null; showMiracle('Too far — prayer broken'); }
+                else {
+                    prayChannel.t += dt;
+                    if(Math.random() < dt * 6) { const m = glowSprite(0.5, 0xffe38a); m.position.set(p.x + (Math.random() - 0.5), 1.6, p.z + (Math.random() - 0.5)); addOutdoor(m); runMiracle(1.5, t => { m.position.y = 1.6 + t * 4; m.material.opacity = 1 - t; }, () => { if(m.parent) m.parent.remove(m); }); }
+                    if(prayChannel.t >= prayChannel.need) freePerson(n, [
+                        {speaker: "Vincent", text: "Lord Jesus Christ, Son of the living God, deliver this soul from the power of the enemy."},
+                        {speaker: n.userData.possessed.name, text: "I hear your prayer like a bell... the voice inside me is fading... it's gone!"},
+                        {speaker: "Narrator", text: "Popular accounts of the saint's life tell of many possessed people brought to him and set free.", src: SRC.LEGEND}
+                    ]);
+                }
+            }
+            $('faith-fill').style.width = faith + '%';
+            $('pray-fill').style.width = (prayChannel ? Math.min(100, prayChannel.t / prayChannel.need * 100) : 0) + '%';
+            $('pray-row').style.display = prayChannel ? 'block' : 'none';
+        }
+        // Test harness helper: free everyone at once
+        function debugFinishCinema() { let g = 0; while(cinema && g++ < 20) { const c = cinema; c.started = true; for(const s of c.steps) { if(s.start) s.start(); if(s.update) s.update(1, 0.016); if(s.end) s.end(); } cinema = null; miracleLock = false; document.body.classList.remove('cine'); if(c.onDone) c.onDone(); } }
+        function debugDefeatAll() { debugFinishCinema(); for(const n of possessed) { const s = n.userData.possessed; if(s.state !== 'freed') { s.state = 'freed'; executeInteraction(createInteractable(n.position.x, 0.5, n.position.z, 'deliver', 'Deliver', [], 'heal', 150)); } } }
+
+        // ---------- Pace and immersion: running, waypoint, streaks, chapter timer and medals, sounds, camera shake ----------
+        let sprinting = false, camShake = 0, streak = 0, lastTaskAt = 0, chapterClock = null, waypoint = null, stepPhase = 0, noiseBuf = null;
+        function setSprint(on) { sprinting = on; const b = $('sprint-button'); if(b) { b.classList.toggle('on', on); b.textContent = on ? '🏃 Running' : '🏃 Run'; } }
+        function footstep() {
+            if(!audioContext) return;
+            if(!noiseBuf) { noiseBuf = audioContext.createBuffer(1, 2205, 44100); const d = noiseBuf.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3); }
+            const src = audioContext.createBufferSource(), f = audioContext.createBiquadFilter(), g = audioContext.createGain();
+            src.buffer = noiseBuf; f.type = 'lowpass'; f.frequency.value = isIndoors ? 900 : 600 + Math.random() * 300; g.gain.value = isIndoors ? 0.9 : 0.6;
+            src.connect(f); f.connect(g); g.connect(masterGain); src.start();
+        }
+        function bell() { if(!audioContext) return; const t = audioContext.currentTime; playTone(880, t, 0.6, 0.25); playTone(1320, t + 0.05, 0.5, 0.12); }
+        function thud() { if(!audioContext) return; const t = audioContext.currentTime; playTone(70, t, 0.25, 0.7); playTone(55, t + 0.05, 0.3, 0.5); }
+        // Streak: each task done soon after the last multiplies the souls it brings
+        function onTaskDone(souls) {
+            const now = performance.now();
+            streak = (now - lastTaskAt < 30000 && lastTaskAt > 0) ? Math.min(5, streak + 1) : 1;
+            lastTaskAt = now;
+            bell();
+            if(streak > 1 && souls > 0) { addConversions(souls * (streak - 1)); showMiracle(`🔥 Streak ×${streak}!`); }
+        }
+        function chapterPar() { return 30 + tasksRequired * 32; }
+        function medalFor(sec) { const par = chapterPar(); return sec <= par ? '🥇 Gold' : sec <= par * 1.6 ? '🥈 Silver' : '🥉 Bronze'; }
+        function fmtTime(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+        // A golden arrow above the saint points to the next goal
+        function makeWaypoint() {
+            const sh = new THREE.Shape(); sh.moveTo(0, 0.45); sh.lineTo(0.32, -0.1); sh.lineTo(0.12, -0.1); sh.lineTo(0.12, -0.4); sh.lineTo(-0.12, -0.4); sh.lineTo(-0.12, -0.1); sh.lineTo(-0.32, -0.1); sh.closePath();
+            const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, {depth: 0.06, bevelEnabled: false}), new THREE.MeshBasicMaterial({color: 0xffd34a, transparent: true, opacity: 0.85, depthTest: false}));
+            m.geometry.rotateX(-Math.PI / 2); m.scale.setScalar(1.7); m.renderOrder = 30;
+            return m;
+        }
+        function nextGoal() {
+            const zone = activeZone(), p = playerModel.position;
+            let best = null, bd = 1e9;
+            const consider = (x, z) => { const d = Math.hypot(x - p.x, z - p.z); if(d < bd) { bd = d; best = [x, z]; } };
+            for(const t of interactables) if(t.userData.zone === zone) consider(t.position.x, t.position.z);
+            for(const n of possessed) if(!isIndoors && !['freed', 'leaving'].includes(n.userData.possessed.state)) consider(n.position.x, n.position.z);
+            if(!best) {
+                // Lead to the door of a building that still has work inside, or back out
+                if(isIndoors) { const ex = doors.find(d => d.userData.zone === zone && d.userData.leadsToExterior); if(ex && interactables.some(t => t.userData.zone !== zone)) consider(ex.position.x, ex.position.z); }
+                else for(const d of doors) if(d.userData.zone === 'outdoor' && interactables.some(t => t.userData.zone === d.userData.buildingId)) consider(d.position.x, d.position.z);
+            }
+            return best ? [best[0], best[1], bd] : null;
+        }
+        function updatePace(dt, now) {
+            const title = $('chapter-title');
+            if(chapterClock === null && gameState === 'playing' && title.style.display === 'none' && !chapterDone) chapterClock = 0;
+            if(chapterClock !== null && !chapterDone && gameState === 'playing' && dialogueQueue.length === 0 && !cinema && title.style.display === 'none') chapterClock += dt;
+            $('chapter-timer').textContent = '⏱ ' + fmtTime(chapterClock || 0) + (chapterDone ? '' : (dialogueQueue.length || cinema ? ' ⏸' : '') + '  (par ' + fmtTime(chapterPar()) + ')');
+            if(streak > 1 && now - lastTaskAt < 30000) $('streak-label').textContent = `🔥×${streak} ${Math.ceil((30000 - (now - lastTaskAt)) / 1000)}s`;
+            else $('streak-label').textContent = '';
+            // Waypoint arrow
+            if(!waypoint) { waypoint = makeWaypoint(); scene.add(waypoint); }
+            const g = chapterDone ? null : nextGoal(), p = playerModel.position;
+            waypoint.visible = !!g && g[2] > 4 && dialogueQueue.length === 0 && !cinema;
+            if(g) {
+                const a = Math.atan2(g[0] - p.x, g[1] - p.z);
+                waypoint.position.set(p.x + Math.sin(a) * 2.2, p.y + 0.45 + Math.sin(now * 0.006) * 0.06, p.z + Math.cos(a) * 1.6);
+                waypoint.rotation.y = a + Math.PI;
+                waypoint.rotation.order = 'YXZ';
+                $('waypoint-dist').textContent = '➤ ' + Math.round(g[2]) + ' m';
+            } else $('waypoint-dist').textContent = chapterDone ? '✔ Done' : '';
+            // Footsteps
+            if(isMoving && !miracleLock) { stepPhase += dt * (sprinting ? 4.2 : 2.8); if(stepPhase > 1) { stepPhase = 0; footstep(); } }
+            // Running widens the view a little
+            const fov = sprinting && isMoving ? 76 : 70;
+            if(Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix(); }
+            if(camShake > 0) { camShake -= dt; camera.position.x += (Math.random() - 0.5) * camShake * 0.6; camera.position.y += (Math.random() - 0.5) * camShake * 0.6; }
+        }
+
+        // ---------- Title: Saint Vincent in flight over a Valencian town ----------
+        let titleShow = null;
+        function buildTitleScene() {
+            currentChapter = 'PREACHING';
+            groundActive = false;
+            createGround();
+            createChurch(0, 0, -20, 'title-church');
+            [[-30, 6], [28, 4], [-26, -48], [30, -46], [-52, -18], [52, -20]].forEach(([x, z], i) => i % 3 === 2 ? createCondominium(x, z, 'title-condo-house-' + i) : createSpanishHome(x, z, 'title-home-house-' + i));
+            for(let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; createTree(Math.cos(a) * 70, 0, Math.sin(a) * 60 - 15); }
+            for(let i = 0; i < 18; i++) createNPC(-10 + (i % 6) * 4, 0, 14 + Math.floor(i / 6) * 3, [0x6a4a2a, 0x2c3e50, 0x7a3a3a][i % 3]);
+            flushTrees();
+            try { decorateGround(); } catch(err) { console.warn(err); }
+            applySky('WINGS');
+            const v = createVincentModel(), wings = makeWings();
+            v.add(wings); scene.add(v);
+            v.userData.limbs.leftArm.rotation.z = -1.1; v.userData.limbs.rightArm.rotation.z = 1.1;
+            v.rotation.order = 'YXZ';
+            titleShow = {v, wings, t: 0};
+        }
+        function updateTitle(dt) {
+            if(!titleShow) return;
+            const s = titleShow; s.t += dt;
+            const t = s.t, a = t * 0.18, R = 34;
+            const x = Math.cos(a) * R, z = Math.sin(a) * R - 15, y = 16 + Math.sin(t * 0.9) * 1.6;
+            s.v.position.set(x, y, z);
+            s.v.rotation.set(0.55, Math.atan2(-Math.sin(a), Math.cos(a)), -0.25);
+            s.wings.children.forEach(w => { w.rotation.y = w.userData.side * (0.35 + Math.sin(t * 5) * 0.5); w.rotation.x = 0.15; });
+            // The camera swings between a chase view and a wide view of the town below
+            const shot = Math.floor(t / 7) % 3, b = a - (shot === 0 ? 0.32 : shot === 1 ? -0.4 : 0.9);
+            const cr = shot === 2 ? R + 26 : R + 8, ch = shot === 2 ? y + 12 : y + 2.5;
+            camera.position.set(Math.cos(b) * cr, ch, Math.sin(b) * cr - 15);
+            camera.lookAt(x, y + 0.5, z);
+            updateSky(dt);
+            if(grassUniforms) grassUniforms.time.value += dt;
+        }
+
+        // ---------- Miracle challenges: healing and raising the dead are won by prayer, Scripture and the sign of the cross ----------
+        const HEAL_VERSES = [
+            "I am the resurrection and the life: he that believeth in me, although he be dead, shall live.|John 11:25",
+            "Heal me, O Lord, and I shall be healed: save me, and I shall be saved: for thou art my praise.|Jeremias 17:14",
+            "Heal the sick, raise the dead, cleanse the lepers, cast out devils: freely have you received, freely give.|Matthew 10:8",
+            "And the prayer of faith shall save the sick man: and the Lord shall raise him up.|James 5:15",
+            "Who forgiveth all thy iniquities: who healeth all thy diseases.|Psalm 102:3",
+            "When he had said these things, he cried with a loud voice: Lazarus, come forth.|John 11:43",
+            "Is any man sick among you? Let him bring in the priests of the church, and let them pray over him.|James 5:14"
+        ];
+        const FICTION_LINES = [
+            "It was the best of times, it was the worst of times.",
+            "Call me Ishmael.",
+            "Marley was dead: to begin with.",
+            "To be, or not to be: that is the question.",
+            "All the world's a stage, and all the men and women merely players.",
+            "It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.",
+            "Happy families are all alike; every unhappy family is unhappy in its own way.",
+            "There is nothing more deceptive than an obvious fact.",
+            "Whatever our souls are made of, his and mine are the same.",
+            "I am no bird; and no net ensnares me: I am a free human being with an independent will.",
+            "Who is it that can tell me who I am?",
+            "It is a far, far better thing that I do, than I have ever done."
+        ];
+        let challenge = null, challengeNo = 0, skipChallenges = !!window.__skip;
+        function needsChallenge(ud) {
+            if(skipChallenges || ud.challengeDone) return false;
+            if(/deliver|witness|follow/.test(ud.type)) return false;
+            return /heal|resurrect/.test(ud.type) && /heal|raise|revive|arise|cure|cripple|blind|deaf|lame|sick|mute|bed|woman|man|walk|dead/i.test(ud.label || '');
+        }
+        const shuffle = a => { for(let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+        function startChallenge(obj, onWin) {
+            const raising = /raise|revive|arise|dead|resurrect/i.test(obj.userData.label + ' ' + obj.userData.type);
+            const kinds = ['scripture', 'rhythm', 'cross', 'hold'];
+            const first = kinds[challengeNo++ % kinds.length];
+            const queue = raising ? [first, first === 'scripture' ? 'rhythm' : 'scripture'] : [first];
+            challenge = {obj, onWin, queue, stage: 0};
+            miracleLock = true;
+            $('challenge').style.display = 'block'; document.body.classList.add('challenging');
+            runStage();
+        }
+        function endChallenge(win) {
+            const c = challenge; challenge = null; miracleLock = false;
+            $('challenge').style.display = 'none'; $('ch-body').innerHTML = ''; document.body.classList.remove('challenging');
+            if(c && c.raf) cancelAnimationFrame(c.raf);
+            if(win && c) c.onWin();
+        }
+        function stageDone() {
+            const c = challenge; if(!c) return;
+            bell(); c.stage++;
+            if(c.raf) cancelAnimationFrame(c.raf);
+            if(c.stage >= c.queue.length) { showMiracle('✝ Your prayer is heard!'); setTimeout(() => endChallenge(true), 450); }
+            else setTimeout(runStage, 500);
+        }
+        function runStage() {
+            const c = challenge; if(!c) return;
+            const kind = c.queue[c.stage], body = $('ch-body'), raising = c.queue.length > 1;
+            $('ch-step').textContent = c.queue.length > 1 ? `Step ${c.stage + 1} of ${c.queue.length}` : '';
+            body.innerHTML = '';
+            const say = t => { $('ch-title').textContent = t[0]; $('ch-hint').textContent = t[1]; };
+            if(kind === 'scripture') {
+                say(['📖 Speak the Word of God', 'Two of these are not from the Bible. Choose the verse of Scripture.']);
+                const [text, ref] = HEAL_VERSES[Math.floor(Math.random() * HEAL_VERSES.length)].split('|');
+                const opts = shuffle([{text, ok: true}, ...shuffle(FICTION_LINES.slice()).slice(0, 2).map(t => ({text: t, ok: false}))]);
+                opts.forEach(o => {
+                    const b = document.createElement('button'); b.className = 'ch-opt'; b.textContent = '“' + o.text + '”';
+                    b.onclick = () => {
+                        if(o.ok) { b.classList.add('right'); b.textContent += '  — ' + ref; [...body.querySelectorAll('button')].forEach(x => x.disabled = true); setTimeout(stageDone, 1300); }
+                        else { b.classList.add('wrong'); b.disabled = true; thud(); camShake = 0.2; $('ch-hint').textContent = 'That is not Scripture. Try again.'; }
+                    };
+                    body.appendChild(b);
+                });
+            } else if(kind === 'rhythm') {
+                const need = raising ? 6 : 5;
+                say(['🙏 Pray without ceasing', `Tap PRAY when the glowing ring reaches the gold circle. ${need} prayers.`]);
+                body.innerHTML = `<div class="ch-ring-wrap"><div class="ch-target"></div><div class="ch-ring" id="ch-ring"></div></div><div class="ch-count" id="ch-count">0 / ${need}</div><button class="ch-big" id="ch-pray">🙏 PRAY</button>`;
+                let hits = 0, t0 = performance.now(), speed = 1.1;
+                const ring = $('ch-ring');
+                const tick = now => { const ph = ((now - t0) / 1000 * speed) % 1; ring.style.transform = `translate(-50%,-50%) scale(${2.2 - ph * 1.9})`; ring.dataset.s = (2.2 - ph * 1.9).toFixed(3); c.raf = requestAnimationFrame(tick); };
+                c.raf = requestAnimationFrame(tick);
+                $('ch-pray').onclick = () => {
+                    const s = parseFloat(ring.dataset.s || 0);
+                    if(Math.abs(s - 1) < 0.2) { hits++; speed += 0.12; ring.classList.add('hit'); setTimeout(() => ring.classList.remove('hit'), 150); footstep(); const m = glowSprite(0.7, 0xffe38a); const p = playerModel.position; m.position.set(p.x, 1.7, p.z); zoneRoot(activeZone()).add(m); runMiracle(1.4, t => { m.position.y = 1.7 + t * 4; m.material.opacity = 1 - t; }, () => { if(m.parent) m.parent.remove(m); }); }
+                    else { $('ch-hint').textContent = 'Too soon or too late. Wait for the ring to meet the gold circle.'; }
+                    $('ch-count').textContent = `${hits} / ${need}`;
+                    if(hits >= need) stageDone();
+                };
+            } else if(kind === 'cross') {
+                say(['✝ Make the Sign of the Cross', 'Touch forehead, breast, left shoulder, then right shoulder, in order.']);
+                body.innerHTML = '<div class="ch-cross" id="ch-cross"></div>';
+                const pad = $('ch-cross');
+                const pts = [['Forehead', 50, 8], ['Breast', 50, 78], ['Left shoulder', 18, 40], ['Right shoulder', 82, 40]];
+                let next = 0;
+                pts.forEach(([name, x, y], i) => {
+                    const d = document.createElement('button'); d.className = 'ch-dot'; d.style.left = x + '%'; d.style.top = y + '%'; d.textContent = name;
+                    d.onclick = () => {
+                        if(i === next) { d.classList.add('done'); next++; if(next < 4) pad.children[next].classList.add('next'); else stageDone(); }
+                        else { thud(); $('ch-hint').textContent = 'In order: forehead, breast, left shoulder, right shoulder.'; }
+                    };
+                    pad.appendChild(d);
+                });
+                pad.children[0].classList.add('next');
+            } else {
+                say(['🕯️ Hold fast in prayer', 'Press and hold until the candle burns down. Letting go breaks the prayer.']);
+                body.innerHTML = '<div class="ch-bar"><div class="ch-fill" id="ch-fill"></div></div><button class="ch-big" id="ch-hold">🙏 HOLD TO PRAY</button>';
+                let held = false, amt = 0, last = performance.now();
+                const btn = $('ch-hold'), fill = $('ch-fill'), need = raising ? 4 : 3;
+                const down = e => { e.preventDefault(); held = true; }, up = () => { if(held && amt < need) { amt = 0; $('ch-hint').textContent = 'You let go. Press and hold again.'; } held = false; };
+                btn.addEventListener('pointerdown', down); btn.addEventListener('pointerup', up); btn.addEventListener('pointerleave', up); btn.addEventListener('pointercancel', up);
+                const tick = now => { const d = (now - last) / 1000; last = now; if(held) amt += d; fill.style.width = Math.min(100, amt / need * 100) + '%'; if(amt >= need) { held = false; stageDone(); return; } c.raf = requestAnimationFrame(tick); };
+                c.raf = requestAnimationFrame(tick);
+            }
         }
 
         // ---------- Scene staging ----------
@@ -3482,33 +3937,46 @@
             Sardinian: ['Lu cumprendimus!', 'In sardu!'], Arabic: ['نفهمه', 'He speaks our tongue!'], Hebrew: ['אנו מבינים', 'He speaks our tongue!']
         };
         // Spread several of the same miracle across the map, each in its own neighbourhood with its own people
+        // Spread a chapter's outdoor tasks through the whole town, each with the people and props that belong to it
         function spreadSections() {
-            const skip = ['FUNERAL', 'WINGS', 'MASON', 'RESURRECTION', 'VISION', 'BIRTH'];
+            const skip = ['FUNERAL', 'WINGS', 'MASON', 'RESURRECTION', 'VISION', 'BIRTH', 'CASPE', 'DELIVERANCE'];
             if(skip.includes(currentChapter)) return;
-            const MIR = /heal|resurrect|multiply|minister|rites|visit/;
-            const tasks = interactables.filter(t => t.userData.zone === 'outdoor' && MIR.test(t.userData.type));
+            const tasks = interactables.filter(t => t.userData.zone === 'outdoor');
             if(tasks.length < 2) return;
-            const close = tasks.some((a, i) => tasks.some((b, j) => j > i && Math.hypot(a.position.x - b.position.x, a.position.z - b.position.z) < 14));
+            const close = tasks.some((a, i) => tasks.some((b, j) => j > i && Math.hypot(a.position.x - b.position.x, a.position.z - b.position.z) < 16));
             if(!close) return;
+            const MIR = /heal|resurrect|multiply|minister|rites|visit/;
+            // Which people and props go with which task: whatever is nearest to it
+            const owner = o => { let best = null, bd = 6.5; for(const t of tasks) { const d = Math.hypot(o.position.x - t.position.x, o.position.z - t.position.z); if(d < bd) { bd = d; best = t; } } return best; };
+            const crew = new Map(tasks.map(t => [t, {npcs: [], props: [], solids: []}]));
+            npcs.forEach(n => { if(n.userData.zone === 'outdoor') { const t = owner(n); if(t) crew.get(t).npcs.push(n); } });
+            outdoorRoot.children.forEach(o => { if(o.userData.anim || o.userData.prop) { const t = owner(o); if(t && Math.hypot(o.position.x - t.position.x, o.position.z - t.position.z) < 3.5) crew.get(t).props.push(o); } });
+            solids.forEach(s => { if(s.maxX - s.minX < 3) { const c = {position: {x: (s.minX + s.maxX) / 2, z: (s.minZ + s.maxZ) / 2}}, t = owner(c); if(t && Math.hypot(c.position.x - t.position.x, c.position.z - t.position.z) < 3.5) crew.get(t).solids.push(s); } });
+            // Anchors spread right across the town, the first one near the start
             const anchors = [];
-            for(let k = 0; k < 400 && anchors.length < tasks.length; k++) {
-                const a = -Math.PI * 0.95 + (k * 2.39996) % (Math.PI * 1.9), r = 22 + (k % 5) * 6;
-                const x = Math.round(Math.sin(a) * r * 1.25), z = Math.round(-6 - Math.cos(a) * r);
-                if(Math.abs(x) > 48 || z < -58 || z > 30) continue;
-                if(pointInSolids(x, z, 7) || pointInSolids(x, z - 13, 7)) continue;
-                if(anchors.some(p => Math.hypot(p[0] - x, p[1] - z) < 24)) continue;
-                if(Math.hypot(x, z) < 12) continue;
-                anchors.push([x, z]);
+            for(const spacing of [20, 16, 12]) {
+                for(let k = 0; k < 900 && anchors.length < tasks.length; k++) {
+                    const a = (k * 2.39996) % (Math.PI * 2), r = 10 + (k % 9) * 5.5;
+                    const x = Math.round(Math.sin(a) * r * 1.15), z = Math.round(-8 - Math.cos(a) * r);
+                    if(Math.abs(x) > 54 || z < -64 || z > 34) continue;
+                    if(pointInSolids(x, z, 6)) continue;
+                    if(anchors.some(p => Math.hypot(p[0] - x, p[1] - z) < spacing)) continue;
+                    if(Math.hypot(x, z) < 8) continue;
+                    anchors.push([x, z]);
+                }
+                if(anchors.length >= tasks.length) break;
             }
+            anchors.sort((p, q) => Math.hypot(p[0], p[1]) - Math.hypot(q[0], q[1]));
             tasks.forEach((t, i) => {
                 if(!anchors[i]) return;
                 const ox = t.position.x, oz = t.position.z, nx = anchors[i][0], nz = anchors[i][1], dx = nx - ox, dz = nz - oz;
-                // Move the people and props that belong to this miracle
-                npcs.forEach(n => { if(n.userData.zone === 'outdoor' && Math.hypot(n.position.x - ox, n.position.z - oz) < 3.2) { n.position.x += dx; n.position.z += dz; } });
-                outdoorRoot.children.forEach(o => { if((o.userData.anim || o.userData.prop) && Math.hypot(o.position.x - ox, o.position.z - oz) < 3.5) { o.position.x += dx; o.position.z += dz; } });
-                solids.forEach(b => { const cx = (b.minX + b.maxX) / 2, cz = (b.minZ + b.maxZ) / 2; if(b.maxX - b.minX < 3 && Math.hypot(cx - ox, cz - oz) < 3.5) { b.minX += dx; b.maxX += dx; b.minZ += dz; b.maxZ += dz; } });
+                const c = crew.get(t);
+                c.npcs.forEach(n => { n.position.x += dx; n.position.z += dz; });
+                c.props.forEach(o => { o.position.x += dx; o.position.z += dz; });
+                c.solids.forEach(s => { s.minX += dx; s.maxX += dx; s.minZ += dz; s.maxZ += dz; });
                 t.position.x = nx; t.position.z = nz;
-                // A home behind, and neighbours gathered round
+                // Miracles get their own home and neighbours gathered round
+                if(!MIR.test(t.userData.type)) return;
                 const id = `${currentChapter.toLowerCase()}-section-house-${i}`;
                 if(!pointInSolids(nx, nz - 15, 8)) { createSpanishHome(nx, nz - 15, id); createNPC(-2, 0, -2, 0x6a4a2a, true, id); }
                 for(let k = 0; k < 5; k++) {
@@ -3517,6 +3985,46 @@
                     if(n) n.rotation.y = Math.atan2(nx - s[0], nz - s[1]);
                 }
             });
+        }
+        // ---------- Cinematics: letterboxed scenes with captions, a moving camera and people who walk ----------
+        let cinema = null;
+        const cineCam = new THREE.Vector3(), cineLook = new THREE.Vector3();
+        function playCinema(steps, onDone) { cinema = {steps, i: 0, t: 0, onDone, started: false}; }
+        function setCaption(text) { const c = $('cine-caption'); c.textContent = text || ''; c.style.opacity = text ? 1 : 0; }
+        function updateCinema(dt) {
+            if(!cinema) return false;
+            if(!cinema.started) { if(dialogueQueue.length) return false; cinema.started = true; miracleLock = true; document.body.classList.add('cine'); }
+            const s = cinema.steps[cinema.i];
+            if(s.waitDialogue && dialogueQueue.length) return true;
+            if(!s._on) { s._on = true; if(s.start) s.start(); setCaption(s.caption || ''); }
+            cinema.t += dt;
+            const u = Math.min(1, cinema.t / s.dur);
+            if(s.update) s.update(u, dt);
+            if(u >= 1) {
+                if(s.end) s.end();
+                cinema.i++; cinema.t = 0;
+                if(cinema.i >= cinema.steps.length) {
+                    const done = cinema.onDone; cinema = null; miracleLock = false; setCaption(''); document.body.classList.remove('cine');
+                    if(done) done();
+                    return false;
+                }
+            }
+            return true;
+        }
+        function cineFrame(px, py, pz, lx, ly, lz) { cineCam.set(px, py, pz); cineLook.set(lx, ly, lz); }
+        function walkAlong(n, x0, z0, x1, z1, u) {
+            n.position.x = x0 + (x1 - x0) * u; n.position.z = z0 + (z1 - z0) * u;
+            n.rotation.y = Math.atan2(x1 - x0, z1 - z0);
+            n.userData.walk = u < 1 ? 1 : 0; n.userData.cycle = (n.userData.cycle || 0) + 0.15;
+        }
+        // Make someone visibly older: grey hair and a stoop
+        function ageNPC(n, hair, stoop) {
+            const u = n.userData;
+            u.spec = Object.assign({}, u.spec, {hair, stoop});
+            n.remove(u.far);
+            HUMAN_LOD = 0.4; u.far = buildHuman(Object.assign({}, u.spec, {lite: true})); HUMAN_LOD = 1;
+            n.add(u.far);
+            if(u.rig) { n.remove(u.rig); u.rig = null; }
         }
         function stageScenes() {
             spreadSections();
@@ -3573,6 +4081,8 @@
             if(!namePlate || namePlateText !== name) {
                 if(namePlate && namePlate.parent) namePlate.parent.remove(namePlate);
                 namePlate = textSprite(name, '#f0d978'); namePlateText = name;
+                // Same small size on screen however near the speaker is
+                namePlate.material.sizeAttenuation = false; const asp = namePlate.scale.x / namePlate.scale.y; namePlate.scale.set(asp * 0.05, 0.05, 1);
             }
             const root = zoneRoot(npc.userData.zone);
             if(namePlate.parent !== root) root.add(namePlate);
@@ -4081,6 +4591,29 @@
             updateRadar();
         }
 
+        function loadDeliveranceChapter() {
+            createGround();
+            extraTasks = 3;
+            createChurch(0, 0, -82, 'deliverance-church');
+            for(let i = 0; i < 12; i++) createTree(-60 + i * 11, 0, -98);
+            // The village elders beg for help
+            const elder = createNPC(-2, 0, -9, 0x5a4a3a, false, null, {sex: 'm', speaker: 'Village Elder'});
+            for(let i = 0; i < 6; i++) createNPC(-5 + i * 2, 0, -12.5, [0x6a4a2a, 0x2c3e50, 0x7a3a3a][i % 3], false, null, {speaker: 'Villagers'});
+            createInteractable(0, 0.5, -7, 'listen', 'Hear the Villagers\' Plea', [
+                {speaker: "Village Elder", text: "Master Vincent, three of our people are tormented by evil spirits. They rave, they strike anyone who comes near."},
+                {speaker: "Vincent", text: "Do not be afraid. The Name of Jesus is stronger than all the powers of darkness. Show me where they are."},
+                {speaker: "Village Elder", text: "Bernat by the mill to the west, Joana at the old well to the north, and Pere by the vineyard to the east."}
+            ], 'preach', 20);
+            // Three homes, three possessed souls, families watching from a safe distance
+            const sections = [[-30, -22, 'rosary', 'Bernat', 'm'], [0, -40, 'pray', 'Joana', 'f'], [30, -22, 'hail', 'Pere', 'm']];
+            sections.forEach(([x, z, kind, name, sex], i) => {
+                createSpanishHome(x, z - 14, `deliverance-home-house-${i}`);
+                createPossessed(x, z, kind, name, sex);
+                for(let k = 0; k < 4; k++) createNPC(x - 6 + k * 4, 0, z + 11, [0x6a4a2a, 0x2c3e50, 0x7a3a3a, 0x3a5a3a][k], false, null, {speaker: 'Family'});
+            });
+            updateRadar();
+        }
+
         function loadLameWalkChapter() {
             createGround();
             createChurch(-15, 0, -40, 'lame-church');
@@ -4537,36 +5070,116 @@
 
         function loadResurrectionChapter() {
             createGround();
-            for(let i = 0; i < 18; i++) createNPC(-12 + Math.random() * 24, 0, -6 + Math.random() * 8, [0x2c3e50, 0x5a3a2a, 0x3a3a4a][i % 3]);
-            // The funeral procession: a murdered man carried on a bier, mourners in black around him
-            createBier(0, -18);
-            const body = createNPC(0, 0, -17.2, 0x3a3a3a); if(body) layDown(body, 0.7);
-            for(const [dx, dz] of [[-1.6, -1], [1.6, -1], [-1.6, 1.2], [1.6, 1.2], [0, -3]]) createNPC(dx, 0, -18 + dz, 0x111111);
-            createNPC(-15, 0, -15, 0x000000);
-            createInteractable(-15, 1, -15, 'debate', 'Debate Doubting Priest', [
-                {speaker: "Vincent", text: "I am the angel of whom St John wrote: Fear the Lord and give him honour, because the hour of his judgment is come.", src: SRC.DR},
-                {speaker: "Priest", text: "You, the Angel of the Judgment? Prove it!"}
-            ], 'preach', 30);
-            createInteractable(-7, 0.5, -13, 'approach', 'Meet the Funeral Procession', [
-                {speaker: "Mourner", text: "He was murdered on the road, Father. We carry him to his grave."},
-                {speaker: "Vincent", text: "Set the bier down here, before all the people."}
-            ]);
-            const t = createInteractable(0, 0.5, -15, 'resurrect', 'Command the Dead Man to Arise', [
-                {speaker: "Vincent", text: "In the name of Jesus Christ, arise!"},
-                {speaker: "Narrator", text: "From Valladolid the saint went to Salamanca in the beginning of the year 1412, where meeting the corpse of a man who had been murdered, and was carrying on a bier, he, in the presence of a great multitude, commanded the deceased to arise, when the dead man instantly revived.", src: SRC.BUTLER},
-                {speaker: "Raised Man", text: "I was dead, and I live. This friar is the angel of the Judgment, sent to call the world to repentance!", src: SRC.LEGEND},
-                {speaker: "Narrator", text: "For a monument of which a wooden cross was erected, and is yet to be seen on the spot.", src: SRC.BUTLER},
-                {speaker: "Doubting Priest", text: "I believed nothing, and now I have seen. Forgive my doubt, Master Vincent."}
-            ], 'heal', 300);
-            t.userData.miracle = () => {
-                raiseUp(body);
-                // The wooden cross raised on the spot
-                const wood = texMat(woodTex(1, 1), {color: 0x5a3a20});
-                const cross = new THREE.Group(); cross.position.set(-2.2, 0, -19.5);
-                const up = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.6, 0.18), wood); up.position.y = 1.3; cross.add(up);
-                const arm = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.16, 0.16), wood); arm.position.y = 1.9; cross.add(arm);
-                cross.traverse(o => { o.castShadow = true; o.userData.anim = true; }); addOutdoor(cross); addSolid(-2.2, -19.5, 0.5, 0.5, 2.6);
+            extraTasks = 2;
+            const chain = (x, z, type, label, dlg, effect, souls, fn) => { const t = createInteractable(x, 0.5, z, type, label, dlg, effect, souls); t.userData.miracle = fn; updateRadar(); return t; };
+            const wood = texMat(woodTex(1, 1), {color: 0x6a4428}), stone = texMat(hearthTex(2, 1), {color: 0xb8b0a0, bumpScale: 0.05});
+            const put = (geo, mat, x, y, z, ry = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.y = ry; m.castShadow = true; m.receiveShadow = true; addOutdoor(m); return m; };
+            // The plaza: a pulpit and a great crowd
+            createChurch(0, 0, -40, 'salamanca-church');
+            put(new THREE.CylinderGeometry(0.9, 1.0, 1.4, 8), wood, 0, 0.7, -20); addSolid(0, -20, 1.8, 1.8, 1.5);
+            for(let i = 0; i < 30; i++) createNPC(-9 + (i % 10) * 2, 0, -12 + Math.floor(i / 10) * 2.4, [0x6a4a2a, 0x2c3e50, 0x7a3a3a, 0x3a5a3a, 0x8a6a3a][i % 5], false, null, {speaker: 'Crowd'});
+            const doubter = createNPC(-12, 0, -16, 0x000000, false, null, {sex: 'm', speaker: 'Doubting Priest'});
+            const chooser = createNPC(5, 0, -12.6, 0x6a5040, false, null, {sex: 'm', speaker: 'Juan the Tanner'});
+            // The cemetery beyond the town, with a funeral at an open grave
+            const CX = 36, CZ = -44;
+            for(let k = 0; k < 18; k++) { const a = k / 18 * Math.PI * 2; put(new THREE.BoxGeometry(2.6, 1.0, 0.5), stone, CX + Math.cos(a) * 11, 0.5, CZ + Math.sin(a) * 9, -a + Math.PI / 2); }
+            for(let r = 0; r < 3; r++) for(let k = 0; k < 5; k++) { const gx = CX - 6 + k * 3, gz = CZ - 5 + r * 3; if(r === 2 && k === 2) continue; put(new THREE.BoxGeometry(0.7, 1.0, 0.15), stone, gx, 0.5, gz); addSolid(gx, gz, 0.9, 0.4, 1); }
+            for(let k = 0; k < 4; k++) createTree(CX - 14 + k * 9, 0, CZ - 14);
+            const grave = put(new THREE.BoxGeometry(1.0, 0.05, 2.0), new THREE.MeshStandardMaterial({color: 0x3a2a18, roughness: 1}), CX, 0.03, CZ + 2);
+            // The bier being carried to the grave, and the dead man on it
+            const bier = new THREE.Group(); bier.position.set(CX + 2, 0, CZ + 4);
+            const plank = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.08, 2.3), wood); plank.position.y = 0.62; bier.add(plank);
+            const shroud = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.02, 2.4), new THREE.MeshStandardMaterial({color: 0xeeeae0, roughness: 0.9})); shroud.position.y = 0.67; bier.add(shroud);
+            for(const sz of [-0.9, 0.9]) for(const sx of [-0.35, 0.35]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.62, 0.08), wood); leg.position.set(sx, 0.31, sz); bier.add(leg); }
+            bier.traverse(o => { o.castShadow = true; o.userData.anim = true; }); bier.userData.anim = true; addOutdoor(bier);
+            const dead = createNPC(CX + 2, 0, CZ + 4.8, 0x5a5048, false, null, {sex: 'm', speaker: 'Raised Man'});
+            layDown(dead, 0.7);
+            const bearers = [[-0.75, -1.2], [0.75, -1.2], [-0.75, 1.2], [0.75, 1.2]].map(([ox, oz]) => { const n = createNPC(CX + 2 + ox, 0, CZ + 4 + oz, 0x111111, false, null, {sex: 'm', speaker: 'Mourners'}); if(n) n.userData.still = true; return [n, ox, oz]; });
+            const mourners = []; for(let k = 0; k < 4; k++) { const n = createNPC(CX - 3 + k * 1.6, 0, CZ + 7.5, 0x000000, false, null, {speaker: 'Mourners'}); if(n) { n.userData.still = true; mourners.push(n); } }
+            // His home and family on the far side of town, and his vineyard
+            const HX = -34, HZ = -30;
+            createSpanishHome(HX, HZ, 'raised-man-home-house');
+            const wife = createNPC(HX + 2, 0, HZ + 7, 0x7a3a5a, false, null, {sex: 'f', speaker: 'His Wife'}), son = createNPC(HX - 1, 0, HZ + 7.4, 0x3a5a3a, false, null, {sex: 'm', child: true, speaker: 'His Son'});
+            [wife, son].forEach(n => n && (n.userData.still = true));
+            for(let r = 0; r < 4; r++) for(let k = 0; k < 6; k++) { const vx = -52 + k * 2.4, vz = -6 + r * 2.6; put(new THREE.BoxGeometry(0.08, 1.2, 0.08), wood, vx, 0.6, vz); createBush(vx, 0, vz); }
+            const carry = (u, x0, z0, x1, z1) => {
+                bier.position.x = x0 + (x1 - x0) * u; bier.position.z = z0 + (z1 - z0) * u; bier.rotation.y = Math.atan2(x1 - x0, z1 - z0);
+                if(dead) { dead.position.set(bier.position.x, 0.85 + (u > 0 && u < 1 ? 0.75 : 0), bier.position.z); dead.rotation.set(-Math.PI / 2, bier.rotation.y, 0, 'YXZ'); }
+                for(const [n, ox, oz] of bearers) if(n) { const c = Math.cos(bier.rotation.y), s = Math.sin(bier.rotation.y); n.position.set(bier.position.x + ox * c + oz * s, 0, bier.position.z - ox * s + oz * c); n.rotation.y = bier.rotation.y; n.userData.walk = u < 1 ? 1 : 0; n.userData.cycle = (n.userData.cycle || 0) + 0.15; }
+                if(bier.children[0]) bier.position.y = u > 0 && u < 1 ? 0.75 : 0;
             };
+            const BX = 3, BZ = -16.5;
+            createInteractable(-12, 0.5, -14, 'debate', 'Answer the Doubting Priest', [
+                {speaker: "Doubting Priest", text: "This friar calls himself an angel of the Apocalypse! Such pride! Let him prove it."},
+                {speaker: "Vincent", text: "I am the angel of whom St John wrote: Fear the Lord and give him honour, because the hour of his judgment is come.", src: SRC.DR},
+                {speaker: "Vincent", text: "God will give the proof, not I. Wait, and you will see."}
+            ], 'preach', 30);
+            chain(0, -17.5, 'preach', 'Preach to the Great Crowd of Salamanca', [
+                {speaker: "Vincent", text: "Fear God, and give him honour, because the hour of his judgment is come!", src: SRC.DR},
+                {speaker: "Crowd", text: "He says he is the angel of the Apocalypse! Can it be true?"},
+                {speaker: "Vincent", text: "So that none may doubt, choose any one among you. Let him go to the cemetery and bring here the first dead man he finds being carried to the grave."},
+                {speaker: "Crowd", text: "You, Juan! You go! Bring whoever they are burying!"},
+                {speaker: "Juan the Tanner", text: "Me? ...Very well. I will go and see."}
+            ], 'preach', 120, () => playCinema([
+                {dur: 6, caption: 'Juan, chosen by the crowd, goes out to the cemetery...', start: () => { chooser.userData.still = true; },
+                    update: u => { walkAlong(chooser, 5, -12.6, CX - 2, CZ + 9, u); const p = chooser.position; cineFrame(p.x - 7, 4.5, p.z + 9, p.x, 1.2, p.z); }},
+                {dur: 3.5, caption: 'A funeral is at the open grave. He stops the bearers.', start: () => sayAbove(chooser, 'Wait! Bring him to the friar!', 3.5),
+                    update: u => { chooser.userData.walk = 0; cineFrame(CX - 8, 5, CZ + 16, CX + 1, 1, CZ + 4); }},
+                {dur: 8, caption: 'The bier is carried back through the streets to the plaza.',
+                    update: u => { carry(u, CX + 2, CZ + 4, BX, BZ); walkAlong(chooser, CX - 2, CZ + 9, BX - 2.5, BZ + 2.2, u); mourners.forEach((m, k) => walkAlong(m, CX - 3 + k * 1.6, CZ + 7.5, BX - 3 + k * 1.6, BZ + 4.2, u)); cineFrame(bier.position.x - 8, 5, bier.position.z + 10, bier.position.x, 1, bier.position.z); }},
+                {dur: 2.5, caption: 'They set the bier down before all the people.', update: u => { carry(1, CX + 2, CZ + 4, BX, BZ); cineFrame(BX - 5, 4, BZ + 9, BX, 1, BZ); },
+                    end: () => { bearers.forEach(([n]) => n && (n.userData.still = false)); mourners.forEach(m => m.userData.still = false); chooser.userData.still = false; bier.position.y = 0; addSolid(BX, BZ, 1.2, 2.4, 1); }}
+            ], () => chain(BX + 1.8, BZ + 2.4, 'resurrect', 'Command the Dead Man to Arise', [
+                {speaker: "Mourners", text: "He was murdered on the road, Father. We were carrying him to his grave."},
+                {speaker: "Vincent", text: "In the name of Jesus Christ, arise, and tell this people who I am!"},
+                {speaker: "Narrator", text: "From Valladolid the saint went to Salamanca in the beginning of the year 1412, where meeting the corpse of a man who had been murdered, and was carrying on a bier, he, in the presence of a great multitude, commanded the deceased to arise, when the dead man instantly revived.", src: SRC.BUTLER},
+                {speaker: "Raised Man", text: "Father Vincent, you are the angel of the Judgment, as you have told this people.", src: SRC.LEGEND},
+                {speaker: "Vincent", text: "Now choose: do you wish to die again and go to your rest, or to live?"},
+                {speaker: "Raised Man", text: "Let me live, Father, to do penance and praise God for what I have seen."},
+                {speaker: "Vincent", text: "Then be it so!", src: SRC.LEGEND},
+                {speaker: "Doubting Priest", text: "I believed nothing, and now I have seen. Forgive my doubt, Master Vincent."},
+                {speaker: "Narrator", text: "For a monument of which a wooden cross was erected, and is yet to be seen on the spot.", src: SRC.BUTLER}
+            ], 'heal', 300, () => {
+                dead.userData.still = true;
+                // He sits up on the bier as the command is spoken; the cross rises when the dialogue ends
+                runMiracle(2.2, t => { dead.rotation.set(-Math.PI / 2 * (1 - ease(t)), bier.rotation.y, 0, 'YXZ'); dead.position.y = 0.85 - ease(t) * 0.2; }, () => {
+                    dead.position.set(BX + 1.2, 0, BZ + 1); dead.rotation.set(0, Math.PI, 0); dead.userData.still = false;
+                    const cr = new THREE.Group(); cr.position.set(BX - 2.2, 0, BZ - 1.5);
+                    const up = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.6, 0.18), wood); up.position.y = 1.3; cr.add(up);
+                    const arm = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.16, 0.16), wood); arm.position.y = 1.9; cr.add(arm);
+                    cr.traverse(o => { o.castShadow = true; o.userData.anim = true; }); addOutdoor(cr); addSolid(BX - 2.2, BZ - 1.5, 0.5, 0.5, 2.6);
+                });
+                chain(BX + 1.2, BZ + 3.2, 'follow', 'See the Years That Followed', [
+                    {speaker: "Raised Man", text: "Father, I will go home to my wife and my son. They think me dead!"}
+                ], 'heal', 200, () => {
+                    const sky = skyDome && skyDome.material.uniforms, z0 = sky && sky.zenith.value.clone(), h0 = sky && sky.horizon.value.clone(), sI = sunLight ? sunLight.intensity : 3;
+                    const night = new THREE.Color(0x0a0c1a);
+                    let kids = [];
+                    playCinema([
+                        {dur: 7, caption: 'He walks home through the town...', start: () => { dead.userData.still = true; },
+                            update: u => { walkAlong(dead, BX + 1.2, BZ + 1, HX + 0.5, HZ + 8.5, u); const p = dead.position; cineFrame(p.x + 6, 4, p.z + 9, p.x, 1.2, p.z); }},
+                        {dur: 4.5, caption: 'His wife and son, who had mourned him, run to embrace him.', start: () => { sayAbove(wife, 'He lives! Thanks be to God!', 4); },
+                            update: u => { dead.userData.walk = 0; walkAlong(wife, HX + 2, HZ + 7, HX + 1.3, HZ + 8.9, Math.min(1, u * 2)); walkAlong(son, HX - 1, HZ + 7.4, HX - 0.1, HZ + 9.1, Math.min(1, u * 2)); if(u > 0.5) { wife.rotation.y = Math.atan2(dead.position.x - wife.position.x, dead.position.z - wife.position.z); son.rotation.y = Math.atan2(dead.position.x - son.position.x, dead.position.z - son.position.z); dead.userData.prayUntil = 0; } cineFrame(HX + 5, 3, HZ + 15, HX + 0.5, 1.2, HZ + 8.5); }},
+                        {dur: 7, caption: 'And the years went by...', update: u => {
+                            const k = 0.5 + 0.5 * Math.cos(u * Math.PI * 8), b = 0.12 + 0.88 * k;
+                            if(sky) { sky.zenith.value.copy(z0).lerp(night, 1 - k); sky.horizon.value.copy(h0).lerp(night, (1 - k) * 0.85); }
+                            if(sunLight) sunLight.intensity = sI * b;
+                            setCaption('And the years went by... ' + (1412 + Math.floor(u * 18)));
+                            cineFrame(HX + 14 - u * 6, 7, HZ + 22, HX, 2, HZ); },
+                            end: () => { if(sky) { sky.zenith.value.copy(z0); sky.horizon.value.copy(h0); } if(sunLight) sunLight.intensity = sI; ageNPC(dead, 0x9a948c, 0.06); ageNPC(son, 0x3a2a1a, 0); son.scale.setScalar(1); }},
+                        {dur: 7, caption: 'He tended his vines, and told everyone of the day the saint raised him.', start: () => { dead.position.set(-52, 0, -8.5); son.position.set(-45, 0, -3.6); son.userData.still = true; },
+                            update: u => { walkAlong(dead, -52, -8.5, -40, -8.5, u); walkAlong(son, -45, -3.6, -42, -3.6, Math.min(1, u * 1.5)); cineFrame(-46, 4, 4, -46, 1, -7); }},
+                        {dur: 7, caption: 'He lived to see his grandchildren gather at his door.', start: () => {
+                            ageNPC(dead, 0xd8d4cc, 0.12); dead.position.set(HX, 0, HZ + 6.5); dead.rotation.y = 0;
+                            kids = [[-1.6, 1.8], [0.2, 2.2], [1.8, 1.6]].map(([dx, dz], k) => { const n = createNPC(HX + dx, 0, HZ + 6.5 + dz, [0x7a3a3a, 0x2c3e50, 0x8a6a3a][k], false, null, {child: true, sex: k % 2 ? 'f' : 'm'}); if(n) { n.userData.still = true; n.rotation.y = Math.PI; } return n; }).filter(Boolean);
+                            sayAbove(dead, 'Children, I was dead, and the saint called me back. Love God!', 6); },
+                            update: u => { dead.userData.walk = 0; cineFrame(HX + 4, 2.6, HZ + 14, HX, 1.1, HZ + 7); }},
+                        {dur: 6.5, caption: 'The old accounts say only that he lived on for many years afterward. They do not give the number.',
+                            update: u => cineFrame(HX + 4 + u * 10, 2.6 + u * 10, HZ + 14 + u * 12, HX, 1.1, HZ + 7) ,
+                            end: () => { kids.forEach(n => n.userData.still = false); dead.userData.still = false; son.userData.still = false; }}
+                    ]);
+                });
+            })));
             updateRadar();
         }
 
@@ -4695,6 +5308,7 @@
             MULTIPLICATION: loadMultiplicationChapter,
             CASPE: loadCaspeChapter,
             LAME_WALK: loadLameWalkChapter,
+            DELIVERANCE: loadDeliveranceChapter,
             CONSTANCE: loadConstanceChapter,
             MARTIN: loadMartinChapter,
             FRANCE_TOUR: loadFranceTourChapter,
@@ -4759,7 +5373,7 @@
                 u.far.visible = !want;
                 u.far.traverse(o => { if(o.isMesh) o.castShadow = u.dist < 35; });
                 if(u.zone !== zone) continue;
-                if(u.still) { if(want) animateRig(u.rig, {walk: 0, t: t + u.phase, dt, look: 0}); continue; }
+                if(u.still) { if(want) animateRig(u.rig, {walk: u.walk || 0, cycle: u.cycle || 0, t: t + u.phase, dt, look: 0}); continue; }
                 const dx = p.x - npc.position.x, dz = p.z - npc.position.z, close = u.dist < 7;
                 // Body turns slowly toward you when close; the head leads
                 let toP = Math.atan2(dx, dz) - npc.rotation.y; toP = Math.atan2(Math.sin(toP), Math.cos(toP));
@@ -4771,12 +5385,13 @@
                 npc.rotation.z = Math.sin(t * 0.5 + u.phase) * 0.012;           // weight shifting from foot to foot
                 const pray = (u.prayUntil || 0) > performance.now() ? 1 : 0;
                 u.prayW = (u.prayW || 0) + (pray - (u.prayW || 0)) * Math.min(1, dt * 3);
-                animateRig(u.rig, {walk: 0, t: t + u.phase, dt, look: look * (1 - u.prayW), talk: u.talk, gesture: gesture * (1 - u.prayW), pray: u.prayW});
+                animateRig(u.rig, {walk: u.walk || 0, cycle: u.cycle || 0, t: t + u.phase, dt, look: look * (1 - u.prayW), talk: u.talk, gesture: gesture * (1 - u.prayW), pray: u.prayW});
             }
         }
 
         function update(dt) {
             const now = performance.now();
+            if(titleShow && gameState !== 'playing') { updateTitle(dt); return; }
             transitionCooldown = Math.max(0, transitionCooldown - dt);
 
             // Doors swing toward their target every frame
@@ -4819,8 +5434,9 @@
 
             const fx = Math.sin(cameraAngle), fz = Math.cos(cameraAngle);
             const rx = -fz, rz = fx;
-            const mx = (fx * iz + rx * ix) * MOVE_SPEED * dt;
-            const mz = (fz * iz + rz * ix) * MOVE_SPEED * dt;
+            const speed = MOVE_SPEED * (sprinting ? 1.75 : 1);
+            const mx = (fx * iz + rx * ix) * speed * dt;
+            const mz = (fz * iz + rz * ix) * speed * dt;
 
             if(isMoving) {
                 const p = playerModel.position;
@@ -4839,7 +5455,7 @@
 
             // Walk animation: jointed rig with hip/shoulder swing, knee and elbow bend, bob and idle breathing
             if(playerModel.userData.limbs) {
-                if(isMoving) walkCycle += dt * ANIMATION_SPEED;
+                if(isMoving) walkCycle += dt * ANIMATION_SPEED * (sprinting ? 1.45 : 1);
                 playerWalk += ((isMoving ? 1 : 0) - playerWalk) * Math.min(1, dt * 8);
                 if(!isMoving && playerWalk < 0.05) walkCycle = 0;
                 const talking = dialogueQueue.length > 0 && $('dialogue-speaker').textContent === (CHAPTERS[currentChapter] || {}).playAs;
@@ -4876,6 +5492,8 @@
             camera.position.set(camX, p.y + 1.5 + (camH - 1.5) * ratio, camZ);
             _lookAt.set(p.x + fx * 2, p.y + 1.5, p.z + fz * 2);
             camera.lookAt(_lookAt);
+            if(updateCinema(dt)) { camera.position.copy(cineCam); camera.lookAt(cineLook); }
+            updatePace(dt, now);
 
             // Sun & shadows follow the player
             if(sunLight) {
@@ -4903,16 +5521,21 @@
                 ud.ground.scale.setScalar(1 + near * 0.6 + Math.sin(now * 0.005) * 0.08);
             }
 
+            // The possessed rage and attack until they are freed
+            updatePossessed(dt, now);
             // People nearby: swap in the jointed rig, breathe, glance at you, gesture, and talk with their hands
-            updateNPCs(dt, now * 0.001, p, zone);
+            updateNPCs(dt, now * 0.001, cinema && cinema.started ? cineLook : p, zone);
 
             // ---- UI ----
             const nearest = findNearestInteractable();
             const dialogueOpen = dialogueQueue.length > 0;
             const friend = nearest ? null : nearestTalker();
+            const foe = actionTarget();
+            setShown('action-button', !!foe && !dialogueOpen && !prayChannel && foe.userData.possessed.state === 'chase' || (!!foe && !dialogueOpen && !prayChannel && foe.userData.possessed.state === 'idle'));
+            if(foe) setText('action-button', ACTION_LABEL[foe.userData.possessed.kind]);
             setShown('interact-button', (!!nearest || !!friend) && !dialogueOpen);
             if(nearest) setText('interact-button', '✋ ' + nearest.userData.label);
-            else if(friend) setText('interact-button', '💬 Talk to ' + friend.userData.talk.name);
+            else if(friend) setText('interact-button', '💬 Talk to ' + friend.userData.friend.name);
 
             if(nearestDoor) {
                 const ud = nearestDoor.userData;
