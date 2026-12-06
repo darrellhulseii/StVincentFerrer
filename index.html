@@ -83,6 +83,8 @@
         .ch-dot.next { border-color: #f0d978; box-shadow: 0 0 14px #f0d978; } .ch-dot.done { background: #d4af37; color: #1a1a2e; }
         .ch-bar { height: 22px; border-radius: 11px; background: #2a2a3a; overflow: hidden; margin: 6px 0 12px; border: 2px solid #6a5a3a; }
         .ch-fill { height: 100%; width: 0; background: linear-gradient(90deg,#fff2c0,#d4af37); }
+        .choice-btn { padding: 10px 26px; font: bold 16px Georgia, serif; border-radius: 8px; border: 2px solid #d4af37; background: linear-gradient(135deg,#d4af37,#f0d978); color: #1a1a2e; cursor: pointer; margin-top: 6px; }
+        .choice-btn + .choice-btn { background: #2a2140; color: #f0e6d2; }
         #sprint-button.on { background: linear-gradient(135deg,#d4af37,#f0d978) !important; color: #1a1a2e !important; }
         #dialogue-text { white-space: pre-line; max-height: 42vh; overflow-y: auto; }
     </style>
@@ -120,6 +122,7 @@
         <div id="dialogue-speaker"></div>
         <div id="dialogue-text"></div>
         <div id="dialogue-src"></div>
+        <div id="dialogue-choices" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;"></div>
         <button id="dialogue-continue">Continue →</button>
     </div>
     <div id="controls"><strong>WASD/Arrows:</strong> Move · <strong>Drag mouse / Q,R:</strong> Camera<br><strong>E:</strong> Talk / Act · <strong>Shift:</strong> Run · <strong>G:</strong> Rosary / Prayer · <strong>F:</strong> Open / Enter door · <strong>C:</strong> Close door · <strong>Space:</strong> Continue</div>
@@ -679,6 +682,15 @@
             $('dialogue-src').textContent = dlg.src ? '— ' + dlg.src : '';
             $('dialogue-src').style.display = dlg.src ? 'block' : 'none';
             $('dialogue-continue').textContent = dialogueQueue.length > 1 ? 'Continue →' : 'Close ✓';
+            // A line can offer a choice instead of Continue
+            const box = $('dialogue-choices');
+            box.innerHTML = '';
+            $('dialogue-continue').style.display = dlg.choices ? 'none' : '';
+            if(dlg.choices) dlg.choices.forEach(ch => {
+                const b = document.createElement('button'); b.className = 'choice-btn'; b.textContent = ch.label;
+                b.onclick = e => { e.stopPropagation(); if(typing) { cancelAnimationFrame(typing.raf); typing = null; } box.innerHTML = ''; dialogueQueue = []; showDialogue(null); ch.fn(); };
+                box.appendChild(b);
+            });
             $('dialogue-box').style.display = 'block';
             // A line can carry the moment it describes: the miracle happens as the words are spoken
             if(dlg.act && !dlg._acted) { dlg._acted = true; try { dlg.act(); } catch(err) { console.warn(err); } }
@@ -698,6 +710,7 @@
             typing.raf = requestAnimationFrame(step);
         }
         function advanceDialogue() {
+            if(dialogueQueue[0] && dialogueQueue[0].choices && !typing) return;
             if(typing) { cancelAnimationFrame(typing.raf); $('dialogue-text').textContent = typing.text; typing = null; return; }
             dialogueQueue.shift();
             showDialogue(dialogueQueue.length > 0 ? dialogueQueue[0] : null);
@@ -1422,6 +1435,8 @@
         // ---- Cloth: procedural grayscale weave textures, tinted by each garment's vertex colors ----
         function fabricNoise(x, s, n, a, w = 2) { for(let i = 0; i < n; i++) { x.fillStyle = `rgba(${rnd() < 0.5 ? '0,0,0' : '255,255,255'},${a * rnd()})`; x.fillRect(rnd() * s, rnd() * s, w * rnd() + 1, w * rnd() + 1); } }
         const FABRIC_DRAW = {
+            // Skin: near-white base so vertex colour shows through, with fine pores for the bump
+            skin: (x, s) => { x.fillStyle = '#f4f4f4'; x.fillRect(0, 0, s, s); for(let i = 0; i < 2600; i++) { const v = 205 + rnd() * 50 | 0; x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(rnd() * s, rnd() * s, 1 + rnd(), 1 + rnd()); } },
             linen: (x, s) => {
                 x.fillStyle = '#ebebeb'; x.fillRect(0, 0, s, s);
                 for(let i = 0; i < s; i += 4) { x.fillStyle = `rgba(0,0,0,${0.06 + rnd() * 0.05})`; x.fillRect(i, 0, 2, s); x.fillStyle = `rgba(0,0,0,${0.05 + rnd() * 0.04})`; x.fillRect(0, i + 2, s, 2); }
@@ -1463,7 +1478,8 @@
             wool: {roughness: 0.97, rep: [10, 8], bump: 0.002},
             velvet: {roughness: 0.95, rep: [8, 6], bump: 0.0008},
             brocade: {roughness: 0.55, metalness: 0.18, rep: [8, 6], bump: 0.0015},
-            leather: {roughness: 0.6, metalness: 0.05, rep: [3, 3], bump: 0.0015}
+            leather: {roughness: 0.6, metalness: 0.05, rep: [3, 3], bump: 0.0015},
+            skin: {roughness: 0.62, metalness: 0, rep: [5, 5], bump: 0.00035}
         };
         const FABRIC_MATS = {};
         function fabricMaterial(name) {
@@ -1475,7 +1491,8 @@
                     const t = canvasTex('fabric-' + name, 256, FABRIC_DRAW[name], p.rep[0], p.rep[1], false);
                     Object.assign(opts, {map: t, bumpMap: t, bumpScale: p.bump});
                 }
-                FABRIC_MATS[name] = new THREE.MeshStandardMaterial(opts);
+                if(p.sheen) { opts.sheen = new THREE.Color(p.sheen); opts.side = THREE.FrontSide; FABRIC_MATS[name] = new THREE.MeshPhysicalMaterial(opts); }
+                else FABRIC_MATS[name] = new THREE.MeshStandardMaterial(opts);
                 FABRIC_MATS[name].userData.shared = true;
             }
             return FABRIC_MATS[name];
@@ -1503,7 +1520,9 @@
         // cheekbones, nose, lips, jawline and chin (all in normalized face coordinates) ----
         const smooth = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
         const G2 = (dx, dy, sx, sy) => Math.exp(-(dx * dx) / (2 * sx * sx) - (dy * dy) / (2 * sy * sy));
+        let FACE = '';   // '' default European build, 'ea' East Asian features
         function sculptPoint(x, y, z, f) {
+            const ea = FACE === 'ea';
             const face = smooth(0.15, 0.85, z);
             const jt = smooth(0.0, -0.95, y);
             x *= 1 - (f ? 0.36 : 0.28) * jt;                                    // jaw tapers to the chin
@@ -1513,15 +1532,15 @@
             if(z < 0) z *= 1.1 - 0.2 * jt;                                      // full occiput, slimmer nape
             else z *= 1 - 0.13 * face;                                          // flatter face plane
             let d = 0;
-            d += (f ? 0.035 : 0.07) * G2(ax - 0.33, y - 0.27, 0.2, 0.06);       // brow ridge
+            d += (f ? 0.035 : 0.07) * (ea ? 0.45 : 1) * G2(ax - 0.33, y - 0.27, 0.2, 0.06);       // brow ridge
             d += 0.03 * G2(x, y - 0.24, 0.08, 0.06);                            // glabella
-            d -= 0.11 * G2(ax - 0.34, y - 0.12, 0.13, 0.085);                   // eye sockets
-            d += 0.075 * G2(ax - 0.52, y + 0.03, 0.14, 0.09);                   // cheekbones
+            d -= (ea ? 0.06 : 0.11) * G2(ax - 0.34, y - 0.12, 0.13, 0.085);                   // eye sockets
+            d += (ea ? 0.1 : 0.075) * G2(ax - (ea ? 0.5 : 0.52), y + 0.03, ea ? 0.17 : 0.14, 0.1);                   // cheekbones
             d -= (f ? 0.01 : 0.03) * G2(ax - 0.45, y + 0.36, 0.12, 0.12);       // cheek hollows
-            d += 0.09 * G2(x, y - 0.08, 0.05, 0.12);                            // nose bridge
+            d += (ea ? 0.035 : 0.09) * G2(x, y - 0.08, 0.05, 0.12);                            // nose bridge
             d += 0.15 * G2(x, y + 0.08, 0.065, 0.08);                           // nose
-            d += 0.17 * G2(x, y + 0.19, 0.075, 0.055);                          // nose tip
-            d += 0.06 * G2(ax - 0.11, y + 0.22, 0.05, 0.045);                   // nostril wings
+            d += (ea ? 0.14 : 0.17) * G2(x, y + 0.19, ea ? 0.09 : 0.075, 0.055);                          // nose tip
+            d += 0.06 * G2(ax - (ea ? 0.125 : 0.11), y + 0.22, 0.05, 0.045);                   // nostril wings
             d -= 0.035 * G2(x, y + 0.3, 0.09, 0.025);                           // under the nose
             d -= 0.02 * G2(ax - 0.2, y + 0.33, 0.035, 0.09);                    // smile lines
             d += (f ? 0.07 : 0.055) * G2(x, y + 0.4, 0.15, 0.035);              // upper lip
@@ -1534,8 +1553,8 @@
         }
         function headSurf(nx, ny, f) { return sculptPoint(nx, ny, Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny)), f); }
         function sculptHeadGeo(f) {
-            const hw = lod(64, 16), hh = lod(48, 12);
-            return hgeo('head' + (f ? 'f' : 'm') + hw, () => {
+            const hw = lod(80, 16), hh = lod(60, 12);
+            return hgeo('head' + (f ? 'f' : 'm') + hw + FACE, () => {
                 const g = new THREE.SphereGeometry(1, hw, hh);
                 const a = g.attributes.position;
                 for(let i = 0; i < a.count; i++) { const p = sculptPoint(a.getX(i), a.getY(i), a.getZ(i), f); a.setXYZ(i, p[0], p[1], p[2]); }
@@ -1562,11 +1581,11 @@
             return hgeo('lash' + r + f, () => {
                 const pts = [];
                 for(let i = 0; i <= 10; i++) { const a = -1.15 + i * 0.23; pts.push(new THREE.Vector3(Math.sin(a) * r, Math.cos(a) * r * 0.42 + r * 0.42, Math.cos(a) * r * 0.85)); }
-                return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 12, f ? 0.0013 : 0.001, 4, false);
+                return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 12, f ? 0.0019 : 0.0015, 4, false);
             });
         }
         function browGeo(sx, f) {
-            return hgeo('brow' + sx + f, () => {
+            return hgeo('brow' + sx + f + FACE, () => {
                 const pts = [];
                 for(let i = 0; i <= 8; i++) {
                     const nx = 0.12 + i * 0.05, ny = 0.25 + Math.sin(i / 8 * Math.PI) * (f ? 0.05 : 0.03) - i * 0.006;
@@ -1591,6 +1610,7 @@
         */
         function buildHuman(spec) {
             const f = spec.sex === 'f';
+            FACE = spec.face || '';
             const skin = spec.skin, hair = spec.hair, bw = spec.build || 1;
             const body = [], armL = [], armR = [], legL = [], legR = [];
             let fab = 'plain', tag = 'misc';
@@ -1687,11 +1707,11 @@
             }
 
             // ---- Neck & sculpted head ----
-            fab = 'plain'; tag = 'head';
+            fab = 'skin'; tag = 'head';
             P(body, gCyl(0.046, 0.055, 0.14), skin, [0, 1.67, -0.005]);
             const HY = 1.73;
             const lipCol = f ? 0xb86a64 : 0xa86a5e;
-            const skinC = new THREE.Color(skin), lipC = new THREE.Color(lipCol), blushC = new THREE.Color(0xd88a78);
+            const skinC = new THREE.Color(skin), lipC = new THREE.Color(lipCol), blushC = new THREE.Color(0xd88a78), shadeC = new THREE.Color(skin).multiplyScalar(0.62), stubbleC = new THREE.Color(0x5a5048);
             const mixHex = (c2, t) => skinC.clone().lerp(c2, t).getHex();
             P(body, sculptHeadGeo(f), skin, [0, HY, 0], [0, 0, 0], [1, 1, 1], {colorFn: (x, y, z) => {
                 const ly = y - HY;
@@ -1700,6 +1720,13 @@
                     if(lipE < 1) return mixHex(lipC, lipE < 0.6 ? 1 : (1 - lipE) / 0.4);
                     const ch = Math.pow((Math.abs(x) - 0.05) / 0.022, 2) + Math.pow((ly + 0.012) / 0.02, 2);
                     if(ch < 1) return mixHex(blushC, (1 - ch) * (f ? 0.35 : 0.18));
+                    // Warmer nose tip, soft shadow in the eye sockets and under the brow
+                    const nt = Math.pow(x / 0.016, 2) + Math.pow((ly + 0.024) / 0.014, 2);
+                    if(nt < 1) return mixHex(blushC, (1 - nt) * 0.22);
+                    const so = Math.pow((Math.abs(x) - 0.032) / 0.02, 2) + Math.pow((ly - 0.016) / 0.012, 2);
+                    if(so < 1) return mixHex(shadeC, (1 - so) * 0.28);
+                    // A shaved man's jaw is a touch cooler and darker
+                    if(!f && !spec.beard && ly < -0.05 && ly > -0.11 && z > 0.06) return mixHex(stubbleC, 0.12);
                 }
                 return null;
             }});
@@ -1708,12 +1735,12 @@
                 P(body, sculptEarGeo(), skin, [sx * 0.091, HY - 0.008, -0.012], [0, sx * 0.25, sx * -0.05], [sx, 1, 1]);
                 // Eyes set into sockets: sclera, iris, pupil, glint, lids and lash line
                 const [ex, ey, ez] = headSurf(sx * 0.34, 0.12, f);
-                const er = 0.0135, ec = [ex, HY + ey, ez - 0.006];
+                const er = 0.0148, ec = [ex, HY + ey, ez - 0.0065];
                 P(body, gSph(er, 16, 12), 0xf4f0ea, ec);
                 P(body, gSph(er * 0.6, 14, 8), spec.eyes || 0x5a3a22, [ec[0], ec[1] - 0.0008, ec[2] + er * 0.86], [0, 0, 0], [1, 1, 0.35]);
                 P(body, gSph(er * 0.26, 10, 6), 0x0a0806, [ec[0], ec[1] - 0.0008, ec[2] + er * 0.98], [0, 0, 0], [1, 1, 0.3]);
                 P(body, gSph(er * 0.09, 6, 4), 0xffffff, [ec[0] + 0.002, ec[1] + 0.0025, ec[2] + er * 1.04]);
-                P(body, gSph(er * 1.1, 16, 8, 0, Math.PI * 0.3), skin, ec, [0.4, 0, 0]);                               // upper lid
+                P(body, gSph(er * 1.1, 16, 8, 0, Math.PI * (FACE === 'ea' ? 0.4 : 0.3)), skin, ec, [0.4, 0, 0]);                               // upper lid
                 P(body, gSph(er * 1.08, 16, 6, Math.PI * 0.76, Math.PI * 0.24), skin, ec, [-0.3, 0, 0]);                   // lower lid
                 P(body, lashArc(er * 1.14, f), 0x1a120c, ec);                                                             // lash line
                 // Arched brow following the brow ridge
@@ -2460,6 +2487,104 @@
                     icon.material.depthTest = true; n.add(icon); n.userData.talkIcon = icon;
                     made++;
                 }
+                // In the last chapter Sean and Yanell are newly married and ask for a blessing
+                if(ch === Object.keys(CHAPTERS)[Object.keys(CHAPTERS).length - 1]) {
+                    const me = (CHAPTERS[ch] || {}).playAs || 'You';
+                    const suit = {sex: 'm', beard: 0, hairStyle: 'short', upper: 0x141418, sleeve: 0x141418, legs: 0x141418, shoes: 0x0a0a0a, chaperon: null, head: null,
+                        upperFn: (x, y, z) => (z > 0 && Math.abs(x) < 0.026 && y > 1.12 && y < 1.47) ? 0xb01020 : (z > 0 && Math.abs(x) < 0.07 && y > 1.3) ? 0xf6f6f6 : null,
+                        lower: {type: 'tunic', color: 0x141418}};
+                    const gown = {sex: 'f', upper: 0xfbfaf6, upperFn: null, sleeve: 0xfbfaf6, lower: {type: 'dress', color: 0xfbfaf6}, head: {type: 'veil', color: 0xffffff}};
+                    for(let k = 0; k < 300; k++) {
+                        const a = rnd() * Math.PI * 2, r = 7 + rnd() * 9, x = Math.cos(a) * r, z = Math.sin(a) * r + 2;
+                        if(!free(x, z, 2.2) || !free(x + 1.4, z, 1.2)) continue;
+                        const sean = createNPC(x, 0, z, 0x141418, false, null, {sex: 'm', speaker: 'Sean', spec: suit});
+                        const yan = createNPC(x + 1.3, 0, z, 0xfbfaf6, false, null, {sex: 'f', speaker: 'Yanell', spec: gown});
+                        if(!sean || !yan) { for(const n of [sean, yan]) if(n) { n.parent.remove(n); npcs.splice(npcs.indexOf(n), 1); } continue; }
+                        // A flowered wedding arch behind them
+                        const wood = texMat(woodTex(1, 1), {color: 0xf2ede2});
+                        const arch = new THREE.Group(); arch.position.set(x + 0.65, 0, z - 1.3);
+                        for(const s of [-1, 1]) { const post = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.6, 0.12), wood); post.position.set(s * 1.5, 1.3, 0); arch.add(post); }
+                        const top = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.07, 8, 24, Math.PI), wood); top.position.y = 2.6; arch.add(top);
+                        for(let f = 0; f < 22; f++) { const t = f / 21, ang = Math.PI * t; const fl = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 5), new THREE.MeshStandardMaterial({color: [0xf7f7f7, 0xf2a8c0, 0xd83a5a][f % 3]})); fl.position.set(Math.cos(ang) * 1.5, 2.6 + Math.sin(ang) * 1.5, 0.06); arch.add(fl); }
+                        arch.traverse(o => { o.castShadow = true; o.userData.anim = true; }); arch.userData.anim = true; addOutdoor(arch);
+                        sean.rotation.y = yan.rotation.y = 0;
+                        const bless = () => {
+                            // Petals fall and a soft light rests on the couple
+                            for(let i = 0; i < 40; i++) {
+                                const pt = glowSprite(0.25, [0xffc0d0, 0xffffff, 0xffe38a][i % 3]);
+                                const px = x + 0.65 + (Math.random() - 0.5) * 3, pz = z + (Math.random() - 0.5) * 2;
+                                pt.position.set(px, 4 + Math.random() * 2, pz); addOutdoor(pt);
+                                runMiracle(3 + Math.random() * 2, u => { pt.position.y = 4.5 - u * 4.4; pt.position.x = px + Math.sin(u * 9 + i) * 0.3; pt.material.opacity = u > 0.85 ? (1 - u) * 6 : 1; }, () => { if(pt.parent) pt.parent.remove(pt); });
+                            }
+                            const g = glowSprite(3.5, 0xfff2c0); g.position.set(x + 0.65, 1.6, z); addOutdoor(g);
+                            runMiracle(4, u => g.material.opacity = Math.sin(u * Math.PI), () => { if(g.parent) g.parent.remove(g); });
+                            bell();
+                        };
+                        // The marriage, in the words of the traditional Roman Ritual
+                        const vows = () => [
+                            {speaker: me, text: "Sean, wilt thou take Yanell, here present, for thy lawful wife, according to the rite of our holy Mother the Church?"},
+                            {speaker: 'Sean', text: "I will."},
+                            {speaker: me, text: "Yanell, wilt thou take Sean, here present, for thy lawful husband, according to the rite of our holy Mother the Church?"},
+                            {speaker: 'Yanell', text: "I will."},
+                            {speaker: 'Sean', text: "I, Sean, take thee, Yanell, for my lawful wife, to have and to hold, from this day forward, for better, for worse, for richer, for poorer, in sickness and in health, till death do us part."},
+                            {speaker: 'Yanell', text: "I, Yanell, take thee, Sean, for my lawful husband, to have and to hold, from this day forward, for better, for worse, for richer, for poorer, in sickness and in health, till death do us part."},
+                            {speaker: me, text: "Ego conjungo vos in matrimonium, in nomine Patris, et Filii, et Spiritus Sancti. Amen.\n(I join you together in marriage, in the name of the Father, and of the Son, and of the Holy Ghost. Amen.)", act: bless},
+                            {speaker: 'Sean', text: "With this ring I thee wed, and I plight unto thee my troth."},
+                            {speaker: me, text: "The Lord bless thee, and keep thee. The Lord shew his face to thee, and have mercy on thee. The Lord turn his countenance to thee, and give thee peace. ~Numbers 6:24-26"},
+                            {speaker: 'Sean and Yanell', text: "Now we're married in every world"}
+                        ];
+                        const ask = () => ({speaker: 'Sean and Yanell', text: "We're ready for our wedding. You'll still bless our marriage right?", choices: [
+                            {label: '✝ Yes', fn: () => { dialogueQueue = vows(); showDialogue(dialogueQueue[0]); }},
+                            {label: 'No', fn: () => possessSean()}
+                        ]});
+                        // Refusing opens a door: Sean is seized by a demon and must be delivered
+                        const possessSean = () => {
+                            if(sean.userData.possessed) return;
+                            dialogueQueue = []; showDialogue(null);
+                            dialogueQueue = [{speaker: 'Yanell', text: "Sean? Sean, what's wrong with you? Your eyes... Father, help him!"}];
+                            showDialogue(dialogueQueue[0]);
+                            makePossessed(sean, ['pray', 'hail', 'rosary'][Math.floor(Math.random() * 3)], 'Sean', [
+                                {speaker: 'Sean', text: "...What happened? Something was holding me, and now it's gone."},
+                                {speaker: 'Yanell', text: "Thank God! Father, now will you bless our marriage?"}
+                            ], () => { sean.userData.friend = {name: 'Sean', lines: [ask()]}; setTimeout(() => talkTo(sean), 300); });
+                            sean.userData.friend = null;
+                        };
+                        const lines = [ask()];
+                        sean.userData.friend = {name: 'Sean', lines};
+                        yan.userData.friend = {name: 'Yanell', lines};
+                        for(const n of [sean, yan]) { const icon = textSprite('💬', '#ffffff', 'rgba(26,20,40,0.7)'); icon.scale.set(0.42, 0.42, 1); icon.position.set(0, 2.5, 0); icon.userData.anim = true; icon.material.depthTest = true; n.add(icon); }
+                        break;
+                    }
+                }
+                // Sean and Yanell come back the chapter after you first meet them, and they have questions
+                if(ch === 'BIRTH') {
+                    const me = (CHAPTERS[ch] || {}).playAs || 'You';
+                    const pair = [
+                        ['Sean', 'm', [{speaker: 'Sean', text: "So you're telling me this isn't the real world and someone is watching me from a screen?? ...I knew it!"}]],
+                        ['Yanell', 'f', [
+                            {speaker: 'Yanell', text: "Well even though I'm not the Yanell in a real world there is a real world right?"},
+                            {speaker: me, text: "Yes there is a real world and we're part of a depiction of what is real and events that happened."},
+                            {speaker: 'Yanell', text: "What am I like in the real world?"},
+                            {speaker: me, text: "Well you're married to the other guy in this town named Sean but the real version of him and you have a baby who has the same name as the patron saint of music."},
+                            {speaker: 'Yanell', text: "I think I'm alright with that as long as I love God there too. I talk to that Sean guy he seems pretty cool so the real one must be cooler."}
+                        ]]
+                    ];
+                    let placed = 0;
+                    for(let k = 0; k < 300 && placed < 2; k++) {
+                        const a = rnd() * Math.PI * 2, r = 7 + rnd() * 16, x = Math.cos(a) * r + (placed ? 2.2 : 0), z = Math.sin(a) * r - 4;
+                        if(!free(x, z, 1.2)) continue;
+                        const [name, sex, lines] = pair[placed];
+                        const n = createNPC(x, 0, z, folk[placed + 2], false, null, {sex, speaker: name});
+                        if(!n) continue;
+                        // ...and they still share the verse they shared the first time you met them
+                        const g = NAMED.findIndex(x => x[0] === name);
+                        const verse = pageText(FRIEND_VERSES[g % FRIEND_VERSES.length]).map(text => ({speaker: name, text}));
+                        n.userData.friend = {name, lines: [...lines, ...verse]};
+                        const icon = textSprite('💬', '#ffffff', 'rgba(26,20,40,0.7)'); icon.scale.set(0.42, 0.42, 1); icon.position.set(0, 2.5, 0); icon.userData.anim = true;
+                        icon.material.depthTest = true; n.add(icon);
+                        placed++;
+                    }
+                }
             }
             // Rocks (instanced); bigger ones block movement
             const rockGeo = new THREE.DodecahedronGeometry(0.5, 1);
@@ -2564,7 +2689,10 @@
             // Never place an outdoor NPC inside a building
             if(zone === 'outdoor' && pointInSolids(x, z, 0.6)) return null;
             let spec = npcSpec(color, zone);
+            const look = PERSON_LOOKS[opts.speaker];
+            if(look) { opts = Object.assign({}, opts, {sex: look.sex}); }
             for(let k = 0; k < 20 && opts.sex && spec.sex !== opts.sex; k++) spec = npcSpec(color, zone);
+            if(look) spec = Object.assign(spec, look);
             if(opts.spec) spec = Object.assign(spec, opts.spec);
             const group = new THREE.Group();
             HUMAN_LOD = 0.4;
@@ -3368,6 +3496,11 @@
             runMiracle(3.5, t => { const k = Math.floor(t * loaves.length); loaves.forEach((l, i) => { if(i <= k && !l.visible) { l.visible = true; l.scale.multiplyScalar(1); } }); });
         }
 
+        // Recurring friends keep the same face wherever they appear
+        const PERSON_LOOKS = {
+            Sean: {sex: 'm', face: 'ea', skin: 0xe2b98f, hair: 0x0e0c0c, hairStyle: 'short', beard: 0, eyes: 0x24160e, stoop: 0, chaperon: null, head: null},
+            Yanell: {sex: 'f', skin: 0xd6a47c, hair: 0x2a1a12, eyes: 0x3a2414, stoop: 0}
+        };
         // ---------- Scripture shared by friendly townsfolk ----------
         const FRIEND_VERSES = [
             "They shall be scattered abroad to eat, and shall murmur if they be not filled.\nBut I will sing thy strength: and will extol thy mercy in the morning. For thou art become my support, and my refuge, in the day of my trouble.\n\nUnto thee, O my helper, will I sing, for thou art God my defence: my God my mercy. ~Psalm 59:15-17",
@@ -3408,7 +3541,7 @@
         function talkTo(npc) {
             const t = npc.userData.friend;
             npc.rotation.y = Math.atan2(playerModel.position.x - npc.position.x, playerModel.position.z - npc.position.z);
-            dialogueQueue = pageText(t.text).map(s => ({speaker: t.name, text: s}));
+            dialogueQueue = t.lines ? t.lines.map(l => Object.assign({}, l)) : pageText(t.text).map(s => ({speaker: t.name, text: s}));
             showDialogue(dialogueQueue[0]);
         }
         // People are solid: you squeeze past them, and the ones standing step a little aside
@@ -3449,15 +3582,18 @@
         let possessed = [], faith = 100, prayChannel = null, hurtFlash = 0;
         function createPossessed(x, z, kind, name, sex) {
             const n = createNPC(x, 0, z, 0x3a3430, false, null, {sex, speaker: name});
-            if(!n) return null;
-            // Dark aura, smoke and burning eyes
+            return n ? makePossessed(n, kind, name) : null;
+        }
+        // Darkness takes hold of a person: aura, smoke and burning eyes, and they attack
+        function makePossessed(n, kind, name, after = null, onFreed = null) {
             const aura = glowSprite(3.2, 0x200008); aura.material.blending = THREE.NormalBlending; aura.material.opacity = 0.75; aura.position.y = 1.1; n.add(aura);
             const eyes = [];
             for(const s of [-1, 1]) { const ey = glowSprite(0.22, 0xff2010); ey.position.set(s * 0.045, 1.74, 0.11); n.add(ey); eyes.push(ey); }
             const smoke = [];
             for(let i = 0; i < 8; i++) { const sm = glowSprite(0.9, 0x100004); sm.material.blending = THREE.NormalBlending; sm.material.opacity = 0.5; sm.userData.ph = i * 0.8; n.add(sm); smoke.push(sm); }
-            n.userData.possessed = {kind, name, state: 'idle', home: [x, z], aura, eyes, smoke, lunge: 0, cooldown: 1.5};
-            possessed.push(n);
+            n.userData.possessed = {kind, name, state: 'chase', home: [n.position.x, n.position.z], aura, eyes, smoke, lunge: 0, cooldown: 1.5, after, onFreed};
+            if(!possessed.includes(n)) possessed.push(n);
+            showMiracle('⚠ ' + name + ' is possessed!');
             return n;
         }
         function nearestPossessed(range) {
@@ -3492,6 +3628,14 @@
                 setTimeout(() => { raiseUp(n); }, 900);
                 setTimeout(() => {
                     s.state = 'freed';
+                    if(s.after) {
+                        // A side scene: no task to count, just the story going on
+                        possessed.splice(possessed.indexOf(n), 1); n.userData.possessed = null;
+                        dialogueQueue = [...lines, ...s.after]; showDialogue(dialogueQueue[0]);
+                        sayAbove(n, 'I am free! Thanks be to God!', 5);
+                        const go = s.onFreed; const wait = () => { if(dialogueQueue.length) setTimeout(wait, 400); else if(go) go(); }; setTimeout(wait, 400);
+                        return;
+                    }
                     const t = createInteractable(n.position.x, 0.5, n.position.z, 'deliver', `Deliver ${s.name}`, lines, 'heal', 150);
                     executeInteraction(t);
                     sayAbove(n, 'I am free! Thanks be to God!', 5);
