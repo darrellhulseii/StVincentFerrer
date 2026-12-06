@@ -62,7 +62,8 @@
         #cine-caption { position: fixed; left: 6%; right: 6%; bottom: 13vh; text-align: center; color: #f6ecd2; font: italic 18px Georgia, serif; text-shadow: 0 2px 6px #000, 0 0 2px #000; z-index: 245; opacity: 0; transition: opacity 0.6s; pointer-events: none; }
         body.titling #hud, body.titling #mission-objective, body.titling #mini-radar, body.titling #mobile-joystick, body.titling #action-col, body.titling #controls, body.titling #fps-counter, body.cine #hud, body.cine #mission-objective { display: none !important; }
         #title-screen { justify-content: flex-start !important; padding: 6vh 0 7vh; box-sizing: border-box; }
-        #title-screen #start-button { margin-top: auto; }
+        #title-screen #start-button { margin-top: 10px; }
+        #title-screen #continue-button { margin-top: auto; }
         body.challenging #action-col, body.challenging #mobile-joystick, body.challenging #dialogue-box { display: none !important; }
         #challenge { display: none; position: fixed; left: 50%; bottom: 3vh; transform: translateX(-50%); width: min(460px, 94vw); z-index: 260; background: rgba(22,16,36,0.95); border: 3px solid #d4af37; border-radius: 12px; padding: 12px 14px 14px; color: #f0e6d2; font-family: Georgia, serif; box-shadow: 0 8px 30px rgba(0,0,0,0.7); }
         #ch-title { color: #f0d978; font-weight: bold; font-size: 18px; text-align: center; }
@@ -85,6 +86,16 @@
         .ch-fill { height: 100%; width: 0; background: linear-gradient(90deg,#fff2c0,#d4af37); }
         .choice-btn { padding: 10px 26px; font: bold 16px Georgia, serif; border-radius: 8px; border: 2px solid #d4af37; background: linear-gradient(135deg,#d4af37,#f0d978); color: #1a1a2e; cursor: pointer; margin-top: 6px; }
         .choice-btn + .choice-btn { background: #2a2140; color: #f0e6d2; }
+        #menu-button { position: fixed; top: calc(env(safe-area-inset-top) + 8px); left: 50%; transform: translateX(-50%); z-index: 230; width: 42px; height: 36px; border-radius: 8px; border: 2px solid #d4af37; background: rgba(26,20,40,0.85); color: #f0d978; font-size: 20px; cursor: pointer; }
+        body.titling #menu-button, body.cine #menu-button { display: none; }
+        #pause-menu { display: none; position: fixed; inset: 0; z-index: 400; background: rgba(10,8,20,0.82); overflow-y: auto; padding: 8vh 0; }
+        #pause-menu > div { width: min(380px, 90vw); margin: 0 auto; text-align: center; }
+        .menu-title { color: #f0d978; font: bold 24px Georgia, serif; margin-bottom: 14px; }
+        .menu-btn { display: block; width: 100%; margin: 8px 0; padding: 12px; font: bold 16px Georgia, serif; border-radius: 9px; border: 2px solid #d4af37; background: #2a2140; color: #f6ecd2; cursor: pointer; }
+        .menu-btn.small { font-size: 13px; padding: 8px 10px; text-align: left; margin: 5px 0; }
+        .menu-btn:disabled { opacity: 0.45; cursor: default; }
+        #title-screen .menu-btn { width: auto; padding: 12px 26px; background: linear-gradient(135deg,#6a4a1a,#a87a2a); color: #fff3dc; }
+        .menu-note { color: #b8a88a; font-size: 12px; margin-top: 10px; }
         #sprint-button.on { background: linear-gradient(135deg,#d4af37,#f0d978) !important; color: #1a1a2e !important; }
         #dialogue-text { white-space: pre-line; max-height: 42vh; overflow-y: auto; }
     </style>
@@ -98,8 +109,28 @@
             Experience the miraculous life of the great Dominican preacher<br>
             <strong style="color: #d4af37;">Third-Person Action RPG</strong>
         </p>
+        <button id="continue-button" class="menu-btn" style="display:none;margin-top:auto;">▶ Continue</button>
         <button id="start-button">Begin Sacred Journey</button>
         <div><button id="quality-button" style="margin-top:12px;background:rgba(0,0,0,0.45);color:#f0d978;border:1px solid #d4af37;padding:7px 16px;border-radius:5px;font-size:13px;cursor:pointer">Graphics: High</button></div>
+    </div>
+    <button id="menu-button" title="Menu">☰</button>
+    <div id="pause-menu">
+        <div id="menu-main">
+            <div class="menu-title">✝ Paused</div>
+            <button class="menu-btn" id="menu-resume">▶ Resume</button>
+            <button class="menu-btn" id="menu-save">💾 Save Progress</button>
+            <button class="menu-btn" id="menu-restart">↺ Restart Chapter</button>
+            <button class="menu-btn" id="menu-chapter-select">📜 Chapter Select</button>
+            <button class="menu-btn" id="menu-sound">🔊 Sound: On</button>
+            <button class="menu-btn" id="menu-quality">🖥 Graphics</button>
+            <button class="menu-btn" id="menu-title">⌂ Save and Quit to Title</button>
+            <div class="menu-note">Your journey is saved automatically at the start of every chapter.</div>
+        </div>
+        <div id="menu-chapters" style="display:none">
+            <div class="menu-title">📜 Chapters</div>
+            <div id="menu-chapter-list"></div>
+            <button class="menu-btn" id="menu-back">← Back</button>
+        </div>
     </div>
     <div id="cine-caption"></div>
     <div id="challenge"><button id="ch-close" title="Step back">✕</button><div id="ch-title"></div><div id="ch-step"></div><div id="ch-hint"></div><div id="ch-body"></div></div>
@@ -347,7 +378,8 @@
             clearScene();
             try { buildTitleScene(); } catch(err) { console.warn('title scene', err); }
 
-            $('start-button').addEventListener('click', startGame);
+            $('start-button').addEventListener('click', () => startGame(false));
+            setupMenu();
             setQuality(qualityName);
             $('quality-button').addEventListener('click', () => { const n = Object.keys(QUALITY_LEVELS); setQuality(n[(n.indexOf(qualityName) + 1) % n.length]); });
             $('dialogue-continue').addEventListener('click', advanceDialogue);
@@ -484,14 +516,70 @@
         }
 
         // ---------- Flow ----------
-        function startGame() {
+        // ---------- Save and load: progress is kept at the start of every chapter, with medals and settings ----------
+        const SAVE_KEY = 'svf-save';
+        function readSave() { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch(e) { return null; } }
+        function writeSave(extra = {}) {
+            try {
+                const s = Object.assign(readSave() || {medals: {}, unlocked: 0}, extra);
+                s.chapter = currentChapter; s.souls = soulsAtChapterStart; s.when = Date.now();
+                s.unlocked = Math.max(s.unlocked || 0, Object.keys(CHAPTERS).indexOf(currentChapter));
+                localStorage.setItem(SAVE_KEY, JSON.stringify(s));
+                return true;
+            } catch(e) { return false; }
+        }
+        let soulsAtChapterStart = 0, soundOn = true;
+        try { soundOn = localStorage.getItem('svf-sound') !== 'off'; } catch(e) {}
+        function setSound(on) { soundOn = on; if(masterGain) masterGain.gain.value = on ? 0.15 : 0; try { localStorage.setItem('svf-sound', on ? 'on' : 'off'); } catch(e) {} const b = $('menu-sound'); if(b) b.textContent = on ? '🔊 Sound: On' : '🔇 Sound: Off'; }
+        function startGame(fromSave) {
             $('title-screen').style.display = 'none';
             document.body.classList.remove('titling');
             titleShow = null;
             gameState = 'playing';
             if(audioContext && audioContext.state === 'suspended') audioContext.resume();
-            loadChapter('WOMB_BARKING');
+            setSound(soundOn);
+            const s = fromSave === true ? readSave() : null;
+            if(s && CHAPTERS[s.chapter]) { soulsConverted = s.souls || 0; $('souls-converted').textContent = soulsConverted.toLocaleString(); loadChapter(s.chapter); }
+            else loadChapter('WOMB_BARKING');
             playChant('KYRIE');
+        }
+        function refreshContinue() {
+            const s = readSave(), b = $('continue-button');
+            if(s && CHAPTERS[s.chapter]) { b.style.display = 'block'; b.textContent = '▶ Continue: ' + CHAPTERS[s.chapter].name; $('start-button').textContent = 'New Journey'; }
+            else b.style.display = 'none';
+        }
+        // ---------- Pause menu ----------
+        function openMenu() {
+            if(gameState !== 'playing') return;
+            gameState = 'paused'; $('pause-menu').style.display = 'block'; $('menu-main').style.display = 'block'; $('menu-chapters').style.display = 'none';
+        }
+        function closeMenu() { $('pause-menu').style.display = 'none'; if(gameState === 'paused') gameState = 'playing'; }
+        function showChapterSelect() {
+            const s = readSave() || {medals: {}, unlocked: 0}, keys = Object.keys(CHAPTERS), list = $('menu-chapter-list');
+            list.innerHTML = '';
+            keys.forEach((k, i) => {
+                const open = i <= Math.max(s.unlocked || 0, keys.indexOf(currentChapter));
+                const b = document.createElement('button'); b.className = 'menu-btn small'; b.disabled = !open;
+                b.textContent = `${i + 1}. ${CHAPTERS[k].name} (${CHAPTERS[k].year})` + (s.medals && s.medals[k] ? '  ' + s.medals[k].split(' ')[0] : '') + (open ? '' : '  🔒');
+                b.onclick = () => { closeMenu(); soulsConverted = soulsConverted; loadChapter(k); };
+                list.appendChild(b);
+            });
+            $('menu-main').style.display = 'none'; $('menu-chapters').style.display = 'block';
+        }
+        function setupMenu() {
+            $('menu-button').addEventListener('click', openMenu);
+            $('menu-resume').addEventListener('click', closeMenu);
+            $('menu-save').addEventListener('click', () => { $('menu-save').textContent = writeSave() ? '✔ Saved (chapter start)' : 'Saving is not available'; setTimeout(() => $('menu-save').textContent = '💾 Save Progress', 1800); });
+            $('menu-restart').addEventListener('click', () => { closeMenu(); soulsConverted = soulsAtChapterStart; $('souls-converted').textContent = soulsConverted.toLocaleString(); loadChapter(currentChapter); });
+            $('menu-chapter-select').addEventListener('click', showChapterSelect);
+            $('menu-back').addEventListener('click', () => { $('menu-main').style.display = 'block'; $('menu-chapters').style.display = 'none'; });
+            $('menu-sound').addEventListener('click', () => setSound(!soundOn));
+            $('menu-quality').addEventListener('click', () => { const n = Object.keys(QUALITY_LEVELS); setQuality(n[(n.indexOf(qualityName) + 1) % n.length]); $('menu-quality').textContent = '🖥 Graphics: ' + qualityName + ' (next chapter)'; });
+            $('menu-title').addEventListener('click', () => { writeSave(); location.reload(); });
+            $('continue-button').addEventListener('click', () => startGame(true));
+            document.addEventListener('keydown', e => { if(e.code === 'Escape') { if(gameState === 'paused') closeMenu(); else openMenu(); } });
+            refreshContinue();
+            setSound(soundOn);
         }
 
         function loadChapter(key) {
@@ -525,11 +613,13 @@
             try {
                 groundActive = false;
                 extraTasks = 0;
+                soulsAtChapterStart = soulsConverted;
                 CHAPTER_LOADERS[key]();
                 stageScenes();
                 decorateGround();
                 applySky(key);
                 bakeStatic();
+                writeSave();
             } catch(err) {
                 console.error('Error loading chapter', key, err);
             }
@@ -636,6 +726,10 @@
                 const secs = chapterClock || 0, medal = medalFor(secs);
                 const bonus = medal.includes('Gold') ? 300 : medal.includes('Silver') ? 120 : 40;
                 setTimeout(() => { showMiracle(`✨ CHAPTER COMPLETE! ${medal} · ${fmtTime(secs)} ✨`); addConversions(bonus); }, 900);
+                // Remember the best medal and open the next chapter in the chapter list
+                try { const s = readSave() || {medals: {}, unlocked: 0}, rank = x => x ? (x.includes('Gold') ? 3 : x.includes('Silver') ? 2 : 1) : 0;
+                    s.medals = s.medals || {}; if(rank(medal) > rank(s.medals[currentChapter])) s.medals[currentChapter] = medal;
+                    s.unlocked = Math.max(s.unlocked || 0, Object.keys(CHAPTERS).indexOf(currentChapter) + 1); localStorage.setItem(SAVE_KEY, JSON.stringify(s)); } catch(e) {}
                 $('next-chapter-button').textContent = `${medal} ${fmtTime(secs)} — ` + $('next-chapter-button').textContent;
                 playCompletionSound();
             }
@@ -1394,7 +1488,6 @@
             return new THREE.Matrix4().compose(_v.set(pos[0], pos[1], pos[2]), _q, _s.set(scl[0], scl[1], scl[2]));
         }
 
-        const _col = new THREE.Color();
         function linearColor(hex) { return new THREE.Color(hex).convertSRGBToLinear(); }
 
         // Merge parts into one geometry with per-vertex colors (1 draw call per body part group)
@@ -1435,6 +1528,8 @@
         // ---- Cloth: procedural grayscale weave textures, tinted by each garment's vertex colors ----
         function fabricNoise(x, s, n, a, w = 2) { for(let i = 0; i < n; i++) { x.fillStyle = `rgba(${rnd() < 0.5 ? '0,0,0' : '255,255,255'},${a * rnd()})`; x.fillRect(rnd() * s, rnd() * s, w * rnd() + 1, w * rnd() + 1); } }
         const FABRIC_DRAW = {
+            // Hair: fine strands running from crown to ends, with light and dark threads
+            hair: (x, s) => { x.fillStyle = '#cfcfcf'; x.fillRect(0, 0, s, s); for(let i = 0; i < 1400; i++) { const px = rnd() * s, v = 120 + rnd() * 135 | 0; x.strokeStyle = `rgba(${v},${v},${v},0.55)`; x.lineWidth = 0.6 + rnd() * 0.9; x.beginPath(); x.moveTo(px, 0); x.bezierCurveTo(px + (rnd() - 0.5) * 8, s * 0.33, px + (rnd() - 0.5) * 8, s * 0.66, px + (rnd() - 0.5) * 10, s); x.stroke(); } },
             // Skin: near-white base so vertex colour shows through, with fine pores for the bump
             skin: (x, s) => { x.fillStyle = '#f4f4f4'; x.fillRect(0, 0, s, s); for(let i = 0; i < 2600; i++) { const v = 205 + rnd() * 50 | 0; x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(rnd() * s, rnd() * s, 1 + rnd(), 1 + rnd()); } },
             linen: (x, s) => {
@@ -1483,7 +1578,8 @@
             velvet: {roughness: 0.95, rep: [8, 6], bump: 0.0008},
             brocade: {roughness: 0.55, metalness: 0.18, rep: [8, 6], bump: 0.0015},
             leather: {roughness: 0.6, metalness: 0.05, rep: [3, 3], bump: 0.0015},
-            skin: {roughness: 0.62, metalness: 0, rep: [5, 5], bump: 0.00035}
+            skin: {roughness: 0.62, metalness: 0, rep: [5, 5], bump: 0.00035},
+            hair: {roughness: 0.45, metalness: 0.05, rep: [8, 1], bump: 0.0012}
         };
         const FABRIC_MATS = {};
         function fabricMaterial(name) {
@@ -1569,6 +1665,63 @@
                 for(let i = 0; i < a.count; i++) { const p = sculptPoint(a.getX(i), a.getY(i), a.getZ(i), f); a.setXYZ(i, p[0], p[1], p[2]); }
                 g.computeVertexNormals();
                 return g;
+            });
+        }
+        // ---------- Hair: a shell grown from the head itself (so no skin can show through) plus fine strands ----------
+        function hairMask(nx, ny, nz, style) {
+            const front = smooth(-0.6, 0.85, nz);
+            let t = -0.5 + 1.02 * front;                                   // hairline: low at the nape, high at the forehead
+            if(style === 'long') t = -0.9 + 1.42 * front;
+            let on = ny > t;
+            if(style !== 'long' && Math.abs(nx) > 0.78 && ny < 0.06 && nz > -0.45 && !(nz > 0.05 && nz < 0.3 && ny > -0.25)) on = false;   // clear the ears, keep sideburns
+            if(style === 'balding' && ny > 0.5 && nz > -0.4) on = false;
+            if(style === 'tonsure' && ny > 0.7) on = false;
+            if(style === 'covered' && ny > 0.42) on = false;                 // under a hat only the hair below the brim shows
+            return on;
+        }
+        function hairOffset(ny, style) { return 0.0045 + 0.0065 * smooth(0.1, 0.95, ny) + (style === 'long' ? 0.003 : 0); }
+        function hairShellGeo(f, style) {
+            const hw = lod(80, 16), hh = lod(60, 12);
+            return hgeo('hairshell' + (f ? 'f' : 'm') + hw + style + faceKey(), () => {
+                const g = new THREE.SphereGeometry(1, hw, hh), a = g.attributes.position, keep = new Uint8Array(a.count), v = new THREE.Vector3();
+                for(let i = 0; i < a.count; i++) {
+                    const nx = a.getX(i), ny = a.getY(i), nz = a.getZ(i);
+                    keep[i] = hairMask(nx, ny, nz, style) ? 1 : 0;
+                    const p = sculptPoint(nx, ny, nz, f); v.set(p[0], p[1], p[2]);
+                    const len = v.length() || 1; v.multiplyScalar((len + hairOffset(ny, style)) / len);
+                    a.setXYZ(i, v.x, v.y, v.z);
+                }
+                const idx = g.index.array, out = [];
+                for(let k = 0; k < idx.length; k += 3) if(keep[idx[k]] && keep[idx[k + 1]] && keep[idx[k + 2]]) out.push(idx[k], idx[k + 1], idx[k + 2]);
+                g.setIndex(out); g.computeVertexNormals();
+                return g;
+            });
+        }
+        // Individual strands combed from the crown to the hairline, lying just on the shell
+        function hairStrandsGeo(f, style, shade) {
+            return hgeo('strands' + (f ? 'f' : 'm') + style + shade + faceKey(), () => {
+                let s = 1234 + shade * 77; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+                const parts = [], N = 70;
+                for(let k = 0; k < N; k++) {
+                    const th = r() * Math.PI * 2, ny0 = 0.82 + r() * 0.15, pts = [];
+                    let lastOn = null;
+                    for(let j = 0; j <= 10; j++) {
+                        const u = j / 10, ny = ny0 - u * (style === 'long' ? 1.7 : 1.35), rr = Math.sqrt(Math.max(0, 1 - ny * ny));
+                        const t2 = th + Math.sin(u * 3 + k) * 0.06, nx = rr * Math.sin(t2), nz = rr * Math.cos(t2);
+                        if(!hairMask(nx, ny, nz, style)) break;
+                        const p = sculptPoint(nx, ny, nz, f), v = new THREE.Vector3(p[0], p[1], p[2]);
+                        const len = v.length() || 1; v.multiplyScalar((len + hairOffset(ny, style) + 0.0012) / len);
+                        pts.push(v); lastOn = v;
+                    }
+                    if(pts.length < 3) continue;
+                    const tube = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length * 2, 0.0009, 3, false);
+                    parts.push([tube, new THREE.Matrix4()]);
+                }
+                const pos = [], nor = [], uv = [], v = new THREE.Vector3();
+                for(const [geo] of parts) { const g = geo.toNonIndexed(), p = g.attributes.position, n = g.attributes.normal, t = g.attributes.uv; for(let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); nor.push(n.getX(i), n.getY(i), n.getZ(i)); uv.push(t.getX(i), t.getY(i)); } geo.dispose(); }
+                const out = new THREE.BufferGeometry();
+                out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); out.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+                return out;
             });
         }
         function sculptEarGeo() {
@@ -1673,14 +1826,14 @@
             if(L.type === 'dress') lowerPts = [[0.325, 0.14], [0.31, 0.24], [0.266, 0.5], [0.215, 0.88], [0.18, 1.08], [0.168, 1.18], [0.176, 1.3]];
             if(L.type === 'tunic') lowerPts = [[0.27, 0.52], [0.232, 0.78], [0.195, 0.98], [0.172, 1.12]];
             if(lowerPts) {
-                const foldAmt = L.folds !== undefined ? L.folds : (L.type === 'tunic' ? 0.022 : 0.03);
+                const foldAmt = L.folds !== undefined ? L.folds : (L.type === 'tunic' ? 0.028 : 0.04);
                 const foldAt = (phi, y) => (Math.sin(phi * 11 + 0.6) * 0.65 + Math.sin(phi * 23 + 1.9) * 0.35) * Math.max(0, 1 - y / 1.1);
-                const baseC = new THREE.Color(L.color), hemTop = lowerPts[0][1] + 0.05;
+                const hemTop = lowerPts[0][1] + 0.05;
                 const clothShade = (x, y, z) => {
                     const own = L.fn ? L.fn(x, y, z) : null;
                     const c = new THREE.Color(own !== null && own !== undefined ? own : L.color);
                     const phi = Math.atan2(x, z), fold = foldAt(phi, y);
-                    let k = 1 - 0.2 * Math.max(0, -fold) + 0.06 * Math.max(0, fold);          // hollows darker, ridges catch light
+                    let k = 1 - 0.3 * Math.max(0, -fold) + 0.08 * Math.max(0, fold);          // hollows darker, ridges catch light
                     if(y < hemTop) k *= 0.82;                                                   // turned-up hem band
                     if(Math.abs(Math.abs(phi) - Math.PI / 2) < 0.035) k *= 0.8;                 // side seams
                     if(Math.abs(phi) > Math.PI - 0.03 && y < 0.7) k *= 0.85;                   // back seam / vent
@@ -1801,12 +1954,19 @@
             tag = 'hair';
             let hs = (spec.head && spec.head.type === 'veil') ? 'none' : (spec.hairStyle || 'short');
             if(spec.head && hs === 'curly') hs = 'short';   // curls stay under hats and hoods
-            if(hs === 'short' || hs === 'long') P(body, gSph(0.113, 22, 12, 0, Math.PI * 0.5), hair, [0, HY + 0.008, -0.022], [-0.62, 0, 0], [0.98, 1.1, 1.08]);
-            if(hs === 'long') P(body, gLathe([[0.1, HY - 0.2], [0.112, HY - 0.08], [0.112, HY + 0.02]], 14, Math.PI - 1.3, 2.6), hair, [0, 0, -0.005], [0, 0, 0], [1, 1, 1]);
-            if(hs === 'curly') { P(body, gSph(0.113, 18, 10, 0, Math.PI * 0.52), hair, [0, HY + 0.008, -0.022], [-0.62, 0, 0], [0.99, 1.1, 1.08]); for(let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; P(body, gSph(0.03, 8, 6), hair, [Math.sin(a) * 0.09, HY + 0.07 + Math.cos(i * 1.7) * 0.012, Math.cos(a) * 0.09 - 0.012]); } }
-            if(hs === 'balding') P(body, gSph(0.112, 18, 10, Math.PI * 0.38, Math.PI * 0.2), hair, [0, HY + 0.005, -0.03], [-0.5, 0, 0], [0.96, 1.08, 1.05]);
-            if(hs === 'braid') { P(body, gSph(0.113, 22, 12, 0, Math.PI * 0.5), hair, [0, HY + 0.008, -0.022], [-0.62, 0, 0], [0.98, 1.1, 1.08]); for(let i = 0; i < 6; i++) P(body, gSph(0.03 - i * 0.002, 8, 6), hair, [0, HY - 0.05 - i * 0.05, -0.11 - i * 0.012], [0, 0, 0], [1, 1.25, 1]); }
-            if(hs === 'tonsure') P(body, gSph(0.113, 24, 10, Math.PI * 0.24, Math.PI * 0.3), hair, [0, HY + 0.008, -0.022], [-0.62, 0, 0], [0.98, 1.1, 1.08]);
+            fab = 'hair';
+            if(hs !== 'none' && hs !== 'bald') {
+                const hatted = spec.head && spec.head.type !== 'veil';
+                const shell = hatted ? 'covered' : hs === 'long' ? 'long' : hs === 'balding' ? 'balding' : hs === 'tonsure' ? 'tonsure' : 'short';
+                P(body, hairShellGeo(f, shell), hair, [0, HY, 0]);
+                if(HUMAN_LOD >= 1 && !hatted) {
+                    P(body, hairStrandsGeo(f, shell, 0), new THREE.Color(hair).offsetHSL(0, 0, 0.07).getHex(), [0, HY, 0]);
+                    P(body, hairStrandsGeo(f, shell, 1), new THREE.Color(hair).offsetHSL(0, 0, -0.04).getHex(), [0, HY, 0]);
+                }
+            }
+            if(hs === 'long') P(body, gLathe([[0.098, HY - 0.2], [0.108, HY - 0.08], [0.104, HY + 0.0]], 18, Math.PI - 1.3, 2.6), hair, [0, 0, -0.008], [0, 0, 0], [1, 1, 1]);
+            if(hs === 'curly') for(let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; P(body, gSph(0.026, 8, 6), hair, [Math.sin(a) * 0.088, HY + 0.075 + Math.cos(i * 1.7) * 0.012, Math.cos(a) * 0.085 - 0.018]); }
+            if(hs === 'braid') for(let i = 0; i < 6; i++) P(body, gSph(0.03 - i * 0.002, 8, 6), hair, [0, HY - 0.05 - i * 0.05, -0.11 - i * 0.012], [0, 0, 0], [1, 1.25, 1]);
             if(spec.beard) {
                 const bc = new THREE.Color(hair).offsetHSL(0, 0, 0.06).getHex(), bs = spec.beardStyle || 'full';
                 if(bs === 'full') P(body, gSph(0.072, 14, 10, Math.PI * 0.55, Math.PI * 0.45), bc, [0, HY - 0.052, 0.028], [0.15, 0, 0], [1.0, 1.05, 1.0]);   // chin beard
@@ -2151,12 +2311,6 @@
             for(let k = 0; k < 14; k++) { x.lineWidth = 0.8 + rnd(); x.beginPath(); let px = rnd() * s, py = rnd() * s; x.moveTo(px, py); for(let t = 0; t < 6; t++) { px += (rnd() - 0.5) * 40; py += (rnd() - 0.5) * 40; x.lineTo(px, py); } x.stroke(); }
             for(let i = 0; i < 260; i++) { const px = rnd() * s, py = rnd() * s, r = 1.5 + rnd() * 4; x.fillStyle = 'rgba(60,50,40,0.5)'; x.beginPath(); x.ellipse(px + 1, py + 1, r, r * 0.75, 0, 0, 7); x.fill(); const v = 140 + rnd() * 80 | 0; x.fillStyle = `rgb(${v},${v - 10},${v - 25})`; x.beginPath(); x.ellipse(px, py, r, r * 0.75, rnd() * 3, 0, 7); x.fill(); }
         }, rx, ry);
-
-        const pathEdgeTex = () => canvasTex('pathedge', 64, (x, s) => {
-            const g = x.createLinearGradient(0, 0, s, 0);
-            g.addColorStop(0, '#000'); g.addColorStop(0.22, '#fff'); g.addColorStop(0.78, '#fff'); g.addColorStop(1, '#000');
-            x.fillStyle = g; x.fillRect(0, 0, s, s);
-        }, 1, 1, false);
 
         function createGround() {
             groundActive = true;
@@ -4795,7 +4949,7 @@
             createChurch(0, 0, -82, 'deliverance-church');
             for(let i = 0; i < 12; i++) createTree(-60 + i * 11, 0, -98);
             // The village elders beg for help
-            const elder = createNPC(-2, 0, -9, 0x5a4a3a, false, null, {sex: 'm', speaker: 'Village Elder'});
+            createNPC(-2, 0, -9, 0x5a4a3a, false, null, {sex: 'm', speaker: 'Village Elder'});
             for(let i = 0; i < 6; i++) createNPC(-5 + i * 2, 0, -12.5, [0x6a4a2a, 0x2c3e50, 0x7a3a3a][i % 3], false, null, {speaker: 'Villagers'});
             createInteractable(0, 0.5, -7, 'listen', 'Hear the Villagers\' Plea', [
                 {speaker: "Village Elder", text: "Master Vincent, three of our people are tormented by evil spirits. They rave, they strike anyone who comes near."},
@@ -5276,7 +5430,7 @@
             createChurch(0, 0, -40, 'salamanca-church');
             put(new THREE.CylinderGeometry(0.9, 1.0, 1.4, 8), wood, 0, 0.7, -20); addSolid(0, -20, 1.8, 1.8, 1.5);
             for(let i = 0; i < 30; i++) createNPC(-9 + (i % 10) * 2, 0, -12 + Math.floor(i / 10) * 2.4, [0x6a4a2a, 0x2c3e50, 0x7a3a3a, 0x3a5a3a, 0x8a6a3a][i % 5], false, null, {speaker: 'Crowd'});
-            const doubter = createNPC(-12, 0, -16, 0x000000, false, null, {sex: 'm', speaker: 'Doubting Priest'});
+            createNPC(-12, 0, -16, 0x000000, false, null, {sex: 'm', speaker: 'Doubting Priest'});
             const chooser = createNPC(5, 0, -12.6, 0x6a5040, false, null, {sex: 'm', speaker: 'Juan the Tanner'});
             // The cemetery beyond the town, with a funeral at an open grave
             const CX = 36, CZ = -44;
@@ -5590,6 +5744,7 @@
         function update(dt) {
             const now = performance.now();
             if(titleShow && gameState !== 'playing') { updateTitle(dt); return; }
+            if(gameState === 'paused') return;
             transitionCooldown = Math.max(0, transitionCooldown - dt);
 
             // Doors swing toward their target every frame
